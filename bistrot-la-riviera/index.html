@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="La Riviera, bistrot méditerranéen sur le quai des Tamaris à Marseille : cuisine du marché, poissons du quai, vins de Provence. Site fictif de démonstration créative.">
+<meta name="robots" content="noindex">
+<title>La Riviera — Bistrot méditerranéen à Marseille</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF3E7'/%3E%3Ccircle cx='32' cy='25' r='11' fill='%23C4552D'/%3E%3Cpath d='M6 45 q6.5 -7 13 0 t13 0 t13 0 t13 0' fill='none' stroke='%231F3A5F' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M6 54 q6.5 -6 13 0 t13 0 t13 0 t13 0' fill='none' stroke='%236B7A3F' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ==========================================================================
+   La Riviera — bistrot méditerranéen (site fictif de démonstration)
+   Palette : crème #FAF3E7 · terracotta #C4552D · olive #6B7A3F · bleu #1F3A5F
+   ========================================================================== */
+:root{
+  --creme:#FAF3E7;
+  --creme-2:#F3E7CF;
+  --terracotta:#C4552D;
+  --terracotta-fonce:#A34423;
+  --olive:#6B7A3F;
+  --olive-fonce:#55632F;
+  --bleu:#1F3A5F;
+  --bleu-fonce:#16293F;
+  --encre:#2A2C26;
+  --blanc:#FFFDF8;
+  --ombre:0 18px 45px -18px rgba(31,58,95,.28);
+  --radius:18px;
+  --header-h:72px;
+  --transition:cubic-bezier(.22,.61,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Jost',system-ui,sans-serif;
+  background:var(--creme);
+  color:var(--encre);
+  line-height:1.65;
+  font-size:1.0625rem;
+  overflow-x:hidden;
+}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;color:var(--bleu);line-height:1.15}
+img,svg{max-width:100%;display:block}
+a{color:var(--terracotta)}
+a:hover{color:var(--terracotta-fonce)}
+:focus-visible{
+  outline:3px solid var(--terracotta);
+  outline-offset:3px;
+  border-radius:4px;
+}
+::selection{background:var(--terracotta);color:var(--creme)}
+section{scroll-margin-top:calc(var(--header-h) + 12px)}
+
+.skip-link{
+  position:absolute;left:1rem;top:-4rem;z-index:200;
+  background:var(--bleu);color:var(--creme);
+  padding:.6rem 1.2rem;border-radius:0 0 12px 12px;
+  text-decoration:none;font-weight:500;
+  transition:top .25s var(--transition);
+}
+.skip-link:focus{top:0;color:var(--creme)}
+
+.wrap{width:min(1120px,92%);margin-inline:auto}
+
+/* ------------------------------ En-tête ------------------------------ */
+.site-header{
+  position:fixed;inset:0 0 auto 0;z-index:100;
+  height:var(--header-h);
+  display:flex;align-items:center;
+  background:rgba(250,243,231,.85);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  transition:box-shadow .3s ease, background .3s ease;
+}
+.site-header.is-scrolled{box-shadow:0 6px 24px -12px rgba(31,58,95,.35);background:rgba(250,243,231,.96)}
+.nav{display:flex;align-items:center;justify-content:space-between;width:min(1120px,92%);margin-inline:auto}
+.brand{
+  font-family:'Playfair Display',serif;font-weight:700;font-size:1.45rem;
+  color:var(--bleu);text-decoration:none;display:flex;align-items:center;gap:.55rem;
+}
+.brand svg{width:34px;height:34px;flex:none}
+.brand em{font-style:normal;color:var(--terracotta)}
+.nav-links{list-style:none;display:flex;gap:1.6rem;align-items:center}
+.nav-links a{
+  text-decoration:none;color:var(--bleu);font-weight:500;letter-spacing:.02em;
+  position:relative;padding:.3rem 0;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:-2px;height:2px;width:100%;
+  background:var(--terracotta);transform:scaleX(0);transform-origin:right;
+  transition:transform .3s var(--transition);
+}
+.nav-links a:hover::after,.nav-links a:focus-visible::after{transform:scaleX(1);transform-origin:left}
+.nav-cta{
+  background:var(--terracotta);color:var(--creme) !important;
+  padding:.55rem 1.2rem;border-radius:999px;box-shadow:0 8px 18px -8px rgba(196,85,45,.7);
+  transition:transform .25s var(--transition), background .25s ease;
+}
+.nav-cta::after{display:none}
+.nav-cta:hover{background:var(--terracotta-fonce);transform:translateY(-2px)}
+
+.burger{
+  display:none;background:none;border:0;cursor:pointer;
+  width:46px;height:46px;border-radius:12px;
+  flex-direction:column;justify-content:center;align-items:center;gap:6px;
+}
+.burger span{
+  display:block;width:26px;height:2.5px;border-radius:2px;background:var(--bleu);
+  transition:transform .35s var(--transition), opacity .25s ease;
+}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(8.5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-8.5px) rotate(-45deg)}
+
+/* ------------------------------ Héros ------------------------------ */
+.hero{
+  position:relative;min-height:100svh;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 50% -10%, #FDF8EE 0%, var(--creme) 45%, #F0E2C6 72%, #DCE4E4 100%);
+  padding:calc(var(--header-h) + 3rem) 1rem 9rem;
+}
+.hero-sun{
+  position:absolute;top:11%;left:50%;translate:-50% 0;
+  width:min(340px,60vw);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 50% 42%, #F2B25C 0%, #E08A45 55%, rgba(224,138,69,0) 72%);
+  filter:blur(1px);opacity:.85;pointer-events:none;
+  will-change:transform;
+}
+.hero-gulls{position:absolute;inset:0;pointer-events:none}
+.gull{position:absolute;stroke:var(--bleu);stroke-width:2.4;fill:none;stroke-linecap:round;opacity:.55}
+.gull-1{top:20%;left:18%;width:44px;animation:gull-float 7s ease-in-out infinite}
+.gull-2{top:14%;right:16%;width:32px;animation:gull-float 9s ease-in-out 1.4s infinite}
+@keyframes gull-float{
+  0%,100%{transform:translate(0,0)}
+  50%{transform:translate(14px,-10px)}
+}
+.hero-content{position:relative;z-index:3;max-width:760px;will-change:transform}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-weight:600;letter-spacing:.28em;text-transform:uppercase;font-size:.8rem;
+  color:var(--olive-fonce);margin-bottom:1.2rem;
+}
+.hero-kicker::before,.hero-kicker::after{content:"";width:34px;height:2px;background:var(--olive)}
+.hero h1{
+  font-size:clamp(2.9rem,8vw,5.4rem);font-weight:700;color:var(--bleu);
+  margin-bottom:1.1rem;
+}
+.hero h1 em{font-style:italic;color:var(--terracotta)}
+.hero-sub{
+  font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--bleu);max-width:34rem;
+  margin:0 auto 2.2rem;font-weight:300;
+}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:.55rem;
+  padding:.85rem 1.7rem;border-radius:999px;text-decoration:none;font-weight:500;
+  transition:transform .25s var(--transition), box-shadow .25s ease, background .25s ease;
+}
+.btn-primary{background:var(--terracotta);color:var(--creme);box-shadow:0 14px 28px -12px rgba(196,85,45,.8)}
+.btn-primary:hover{background:var(--terracotta-fonce);color:var(--creme);transform:translateY(-3px)}
+.btn-ghost{border:2px solid var(--bleu);color:var(--bleu)}
+.btn-ghost:hover{background:var(--bleu);color:var(--creme);transform:translateY(-3px)}
+
+/* Vagues animées du héros — 3 couches décalées, boucle continue */
+.hero-waves{
+  position:absolute;left:0;right:0;bottom:-2px;height:170px;
+  pointer-events:none;z-index:2;
+}
+.wave{
+  position:absolute;bottom:0;left:0;
+  width:200%;height:100%;
+  will-change:transform;
+}
+.wave path{transform:translateZ(0)}
+.wave-1{fill:rgba(31,58,95,.16);animation:wave-drift 17s linear infinite;height:88%}
+.wave-2{fill:rgba(31,58,95,.34);animation:wave-drift 11s linear infinite reverse;height:70%}
+.wave-3{fill:var(--creme);animation:wave-drift 8s linear infinite;height:52%}
+@keyframes wave-drift{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+.hero-scroll{
+  position:absolute;bottom:1.4rem;left:50%;translate:-50% 0;z-index:4;
+  color:var(--bleu);text-decoration:none;font-size:.8rem;letter-spacing:.22em;
+  text-transform:uppercase;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:.35rem;
+}
+.hero-scroll::after{
+  content:"";width:2px;height:26px;background:var(--bleu);border-radius:2px;
+  animation:scroll-hint 1.8s ease-in-out infinite;
+}
+@keyframes scroll-hint{
+  0%,100%{transform:scaleY(.4);transform-origin:top;opacity:.4}
+  50%{transform:scaleY(1);opacity:1}
+}
+
+/* --------------------- Séparateur : branche d'olivier --------------------- */
+.olive-sep{display:flex;justify-content:center;padding:2.4rem 1rem 1.2rem}
+.olive-sep svg{width:min(560px,86vw);height:auto;overflow:visible}
+.olive-sep .trait{fill:none;stroke:var(--olive);stroke-linecap:round;stroke-linejoin:round}
+.olive-sep .fruit{fill:var(--bleu);opacity:0;transition:opacity .5s ease}
+
+/* ------------------------------ Sections ------------------------------ */
+.section{padding:4.5rem 0}
+.section-head{max-width:640px;margin:0 auto 3rem;text-align:center}
+.section-kicker{
+  font-weight:600;letter-spacing:.26em;text-transform:uppercase;font-size:.78rem;
+  color:var(--terracotta);display:block;margin-bottom:.7rem;
+}
+.section-head h2{font-size:clamp(1.9rem,4.5vw,2.8rem);margin-bottom:.8rem}
+.section-head p{color:var(--encre);font-weight:300}
+
+/* Reveals au scroll */
+html.js .reveal{
+  opacity:0;transform:translateY(28px);
+  transition:opacity .7s ease var(--d,0s), transform .8s var(--transition) var(--d,0s);
+}
+html.js .reveal.is-visible{opacity:1;transform:none}
+
+/* ------------------------------ La maison ------------------------------ */
+.maison-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center}
+.maison-txt h2{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:1.1rem}
+.maison-txt p{margin-bottom:1rem;font-weight:300}
+.maison-txt strong{font-weight:600;color:var(--bleu)}
+.signature{
+  font-family:'Playfair Display',serif;font-style:italic;font-size:1.25rem;
+  color:var(--terracotta);margin-top:1.4rem;
+}
+.maison-visuel{position:relative;display:flex;justify-content:center}
+.maison-visuel svg{width:100%;max-width:440px;height:auto;border-radius:var(--radius);box-shadow:var(--ombre)}
+.maison-badge{
+  position:absolute;bottom:-1.2rem;left:8%;
+  background:var(--olive);color:var(--creme);
+  padding:.7rem 1.3rem;border-radius:14px;font-weight:500;font-size:.95rem;
+  box-shadow:0 12px 26px -12px rgba(107,122,63,.9);
+  transform:rotate(-2deg);
+}
+
+/* ------------------------------ Menu à onglets ------------------------------ */
+.menu-section{background:var(--blanc);border-block:1px solid rgba(31,58,95,.08)}
+.tabs{
+  display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;margin-bottom:2.4rem;
+}
+.tab{
+  font-family:'Jost',sans-serif;font-size:1rem;font-weight:500;
+  border:2px solid transparent;background:var(--creme-2);color:var(--bleu);
+  padding:.6rem 1.5rem;border-radius:999px;cursor:pointer;
+  transition:background .3s ease,color .3s ease,transform .25s var(--transition),box-shadow .3s ease;
+}
+.tab:hover{transform:translateY(-2px)}
+.tab[aria-selected="true"]{
+  background:var(--bleu);color:var(--creme);
+  box-shadow:0 12px 24px -12px rgba(31,58,95,.7);
+}
+.panels{position:relative}
+.panel[hidden]{display:none}
+.panel{
+  display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 3rem;
+  animation:panel-in .5s var(--transition) both;
+}
+@keyframes panel-in{
+  from{opacity:0;transform:translateX(var(--slide-from,26px))}
+  to{opacity:1;transform:translateX(0)}
+}
+.dish{padding:.85rem 0;border-bottom:1px dashed rgba(107,122,63,.4)}
+.dish-top{display:flex;align-items:baseline;gap:.7rem}
+.dish-name{font-family:'Playfair Display',serif;font-weight:600;font-size:1.12rem;color:var(--bleu)}
+.dish-dots{flex:1;border-bottom:2px dotted rgba(31,58,95,.28);translate:0 -4px}
+.dish-price{font-weight:600;color:var(--terracotta);white-space:nowrap}
+.dish-desc{font-size:.95rem;font-weight:300;color:#4c4f45;margin-top:.15rem}
+.menu-note{
+  text-align:center;margin-top:2.2rem;font-size:.92rem;color:var(--olive-fonce);
+  font-style:italic;
+}
+
+/* ------------------------------ Ardoise du jour ------------------------------ */
+.ardoise-section{
+  background:linear-gradient(160deg,var(--bleu) 0%,var(--bleu-fonce) 100%);
+  color:var(--creme);position:relative;overflow:hidden;
+}
+.ardoise-section::before{
+  content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;
+  background-image:radial-gradient(circle at 20% 30%, var(--creme) 1.5px, transparent 1.5px),
+                   radial-gradient(circle at 70% 80%, var(--creme) 1.5px, transparent 1.5px);
+  background-size:90px 90px,120px 120px;
+}
+.ardoise-section .section-kicker{color:#E8B278}
+.ardoise-section h2{color:var(--creme)}
+.ardoise-card{
+  position:relative;max-width:680px;margin:0 auto;
+  border:2px dashed rgba(250,243,231,.45);border-radius:var(--radius);
+  padding:2.4rem clamp(1.3rem,4vw,3rem);
+  background:rgba(250,243,231,.045);
+}
+.ardoise-date{
+  text-align:center;font-family:'Playfair Display',serif;font-style:italic;
+  font-size:1.2rem;color:#E8B278;margin-bottom:1.6rem;text-transform:capitalize;
+}
+.ardoise-list{list-style:none}
+.ardoise-list li{
+  display:flex;align-items:baseline;gap:.8rem;padding:.75rem 0;
+  border-bottom:1px solid rgba(250,243,231,.14);font-weight:300;
+}
+.ardoise-list li:last-child{border-bottom:0}
+.ardoise-list .plat{font-weight:400}
+.ardoise-list .dots{flex:1;border-bottom:2px dotted rgba(250,243,231,.3);translate:0 -4px}
+.ardoise-list .prix{font-weight:600;color:#E8B278;white-space:nowrap}
+.ardoise-formules{
+  margin-top:1.8rem;padding-top:1.5rem;border-top:2px dashed rgba(250,243,231,.45);
+  display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;text-align:center;
+}
+.formule{
+  background:rgba(250,243,231,.09);border-radius:14px;padding:.9rem 1.4rem;min-width:150px;
+}
+.formule b{display:block;font-family:'Playfair Display',serif;font-size:1.3rem;color:#E8B278}
+.formule span{font-size:.88rem;font-weight:300}
+
+/* ------------------------------ Chiffres clés ------------------------------ */
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;text-align:center;
+}
+.stat{
+  background:var(--blanc);border-radius:var(--radius);padding:2rem 1rem 1.7rem;
+  box-shadow:var(--ombre);border-top:5px solid var(--olive);
+}
+.stat:nth-child(2){border-top-color:var(--terracotta)}
+.stat:nth-child(3){border-top-color:var(--bleu)}
+.stat:nth-child(4){border-top-color:#E08A45}
+.stat-num{
+  font-family:'Playfair Display',serif;font-weight:700;
+  font-size:clamp(2.3rem,5vw,3.1rem);color:var(--bleu);line-height:1;
+}
+.stat-num sup{font-size:.5em;color:var(--terracotta)}
+.stat-label{margin-top:.5rem;font-size:.95rem;color:#4c4f45;font-weight:400}
+
+/* ------------------------------ Avis ------------------------------ */
+.avis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.avis-card{
+  background:var(--blanc);border-radius:var(--radius);padding:1.9rem 1.7rem;
+  box-shadow:var(--ombre);display:flex;flex-direction:column;gap:.9rem;position:relative;
+}
+.avis-card::before{
+  content:"“";position:absolute;top:.4rem;right:1.2rem;
+  font-family:'Playfair Display',serif;font-size:4.4rem;line-height:1;
+  color:rgba(196,85,45,.18);
+}
+.stars{display:flex;gap:.2rem;color:var(--terracotta)}
+.stars svg{width:19px;height:19px;fill:currentColor}
+.avis-txt{font-weight:300;font-style:italic;flex:1}
+.avis-auteur{display:flex;align-items:center;gap:.8rem}
+.avatar{
+  width:44px;height:44px;border-radius:50%;flex:none;
+  display:grid;place-items:center;color:var(--creme);font-weight:600;font-size:1rem;
+  background:var(--olive);
+}
+.avis-card:nth-child(2) .avatar{background:var(--bleu)}
+.avis-card:nth-child(3) .avatar{background:var(--terracotta)}
+.avis-auteur b{display:block;color:var(--bleu);font-weight:600;line-height:1.2}
+.avis-auteur span{font-size:.85rem;color:#6a6d62}
+
+/* ------------------------------ Infos pratiques ------------------------------ */
+.infos-section{background:var(--blanc);border-top:1px solid rgba(31,58,95,.08)}
+.infos-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:stretch}
+.infos-card{
+  background:var(--creme);border-radius:var(--radius);padding:2.2rem 2rem;
+  box-shadow:var(--ombre);
+}
+.infos-card h3{font-size:1.5rem;margin-bottom:1.2rem;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.badge-etat{
+  font-family:'Jost',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.06em;
+  padding:.32rem .85rem;border-radius:999px;display:inline-flex;align-items:center;gap:.45rem;
+  text-transform:uppercase;
+}
+.badge-etat::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.badge-etat.ouvert{background:rgba(107,122,63,.16);color:var(--olive-fonce)}
+.badge-etat.ferme{background:rgba(196,85,45,.15);color:var(--terracotta-fonce)}
+.badge-etat.ouvert::before{animation:pulse-dot 2s ease-in-out infinite}
+@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.35}}
+.etat-detail{font-size:.95rem;color:#4c4f45;margin:-.6rem 0 1.2rem;font-weight:300}
+.horaires{list-style:none}
+.horaires li{
+  display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;
+  border-bottom:1px dashed rgba(107,122,63,.35);font-weight:300;
+}
+.horaires li:last-child{border-bottom:0}
+.horaires b{font-weight:500;color:var(--bleu)}
+.horaires .ferme-txt{color:var(--terracotta);font-weight:500}
+.contact-lignes{display:flex;flex-direction:column;gap:1.1rem;margin-top:1.4rem}
+.contact-ligne{display:flex;align-items:center;gap:.9rem;text-decoration:none;color:var(--encre)}
+.contact-ligne:hover .contact-val{color:var(--terracotta-fonce)}
+.contact-ico{
+  width:44px;height:44px;border-radius:12px;flex:none;display:grid;place-items:center;
+  background:rgba(31,58,95,.08);
+}
+.contact-ico svg{width:22px;height:22px;stroke:var(--bleu);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.contact-val{font-weight:500;color:var(--bleu);transition:color .2s ease}
+.contact-sub{font-size:.85rem;color:#6a6d62;font-weight:300}
+.plan-svg{border-radius:var(--radius);box-shadow:var(--ombre);width:100%;height:auto}
+.acces-note{font-size:.92rem;font-weight:300;color:#4c4f45;margin-top:1rem;font-style:italic}
+
+/* ------------------------------ Pied de page ------------------------------ */
+.site-footer{
+  background:var(--bleu-fonce);color:rgba(250,243,231,.85);
+  padding:4rem 0 2rem;position:relative;overflow:hidden;
+}
+.footer-wave{position:absolute;top:-1px;left:0;width:100%;height:46px;fill:var(--blanc)}
+.footer-grid{
+  display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2.5rem;
+  padding-top:1.5rem;margin-bottom:2.6rem;
+}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--creme);margin-bottom:.7rem}
+.footer-brand em{font-style:normal;color:#E8B278}
+.site-footer p{font-weight:300;font-size:.97rem}
+.site-footer h3{color:var(--creme);font-size:1.1rem;margin-bottom:.9rem;font-family:'Jost',sans-serif;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.footer-list{list-style:none;display:flex;flex-direction:column;gap:.45rem;font-weight:300;font-size:.97rem}
+.footer-list a{color:rgba(250,243,231,.85);text-decoration:none}
+.footer-list a:hover{color:#E8B278}
+.fiction-banner{
+  border:2px dashed rgba(232,178,120,.65);border-radius:14px;
+  background:rgba(232,178,120,.08);
+  padding:1rem 1.4rem;text-align:center;font-weight:500;font-size:1rem;
+  color:#E8B278;margin-bottom:1.8rem;
+}
+.footer-bottom{
+  border-top:1px solid rgba(250,243,231,.15);padding-top:1.4rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font-size:.88rem;font-weight:300;color:rgba(250,243,231,.6);
+}
+
+/* ------------------------------ Responsive ------------------------------ */
+@media (max-width:900px){
+  .maison-grid,.infos-grid{grid-template-columns:1fr;gap:2.5rem}
+  .maison-visuel{order:-1}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .avis-grid{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .burger{display:flex}
+  .nav-links{
+    position:fixed;inset:var(--header-h) 0 auto 0;z-index:99;
+    flex-direction:column;gap:0;align-items:stretch;
+    background:var(--creme);
+    box-shadow:0 24px 40px -18px rgba(31,58,95,.35);
+    padding:.6rem 0 1.2rem;
+    transform:translateY(-115%);
+    transition:transform .4s var(--transition);
+  }
+  html.js .nav-links{visibility:hidden}
+  html.js .nav-links.is-open{transform:translateY(0);visibility:visible}
+  .nav-links li{text-align:center}
+  .nav-links a{display:block;padding:.85rem 1rem;font-size:1.1rem}
+  .nav-links a::after{display:none}
+  .nav-cta{margin:.6rem auto 0;display:inline-block;width:max-content}
+  .panel{grid-template-columns:1fr}
+  .hero{padding-bottom:7.5rem}
+  .hero-waves{height:120px}
+}
+@media (max-width:520px){
+  .stats-grid{grid-template-columns:1fr 1fr;gap:.9rem}
+  .stat{padding:1.5rem .7rem 1.3rem}
+  .footer-grid{grid-template-columns:1fr}
+  .ardoise-formules{flex-direction:column;align-items:stretch}
+}
+
+/* --------------------- Mouvement réduit : tout neutraliser --------------------- */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+  html.js .reveal{opacity:1;transform:none}
+  .wave,.gull,.hero-scroll::after{animation:none !important}
+  .olive-sep .trait{stroke-dasharray:none !important;stroke-dashoffset:0 !important}
+  .olive-sep .fruit{opacity:1 !important}
+  .hero-sun,.hero-content{transform:none !important}
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#maison">Aller au contenu</a>
+
+<header class="site-header" id="haut">
+  <nav class="nav" aria-label="Navigation principale">
+    <a class="brand" href="#haut" aria-label="La Riviera — retour en haut de page">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="24" r="11" fill="#C4552D"/>
+        <path d="M6 44 q6.5 -7 13 0 t13 0 t13 0 t13 0" fill="none" stroke="#1F3A5F" stroke-width="4" stroke-linecap="round"/>
+        <path d="M6 53 q6.5 -6 13 0 t13 0 t13 0 t13 0" fill="none" stroke="#6B7A3F" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      La&nbsp;<em>Riviera</em>
+    </a>
+    <button class="burger" aria-expanded="false" aria-controls="menu-nav" aria-label="Ouvrir le menu de navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="menu-nav">
+      <li><a href="#maison">La maison</a></li>
+      <li><a href="#menu">Le menu</a></li>
+      <li><a href="#ardoise">L’ardoise</a></li>
+      <li><a href="#avis">Avis</a></li>
+      <li><a href="#infos">Infos pratiques</a></li>
+      <li><a class="nav-cta" href="tel:+33465719912">Réserver — 04 65 71 99 12</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ============================ HÉROS ============================ -->
+  <section class="hero" aria-label="Présentation">
+    <div class="hero-sun" data-parallax="0.25" aria-hidden="true"></div>
+    <div class="hero-gulls" aria-hidden="true">
+      <svg class="gull gull-1" viewBox="0 0 48 14"><path d="M2 10 Q12 0 24 9 Q36 0 46 10"/></svg>
+      <svg class="gull gull-2" viewBox="0 0 48 14"><path d="M2 10 Q12 0 24 9 Q36 0 46 10"/></svg>
+    </div>
+    <div class="hero-content" data-parallax="0.55">
+      <p class="hero-kicker">Bistrot méditerranéen · Marseille</p>
+      <h1>La <em>Riviera</em></h1>
+      <p class="hero-sub">Sur le quai des Tamaris, une cuisine du marché iodée et ensoleillée&nbsp;: poissons de petite pêche, légumes de Provence et vins de la côte, servis les pieds dans l’eau.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#menu">Découvrir le menu</a>
+        <a class="btn btn-ghost" href="tel:+33465719912">Réserver une table</a>
+      </div>
+    </div>
+    <div class="hero-waves" aria-hidden="true">
+      <svg class="wave wave-1" viewBox="0 0 2880 140" preserveAspectRatio="none"><path d="M0,70 q360,52 720,0 t720,0 t720,0 t720,0 V140 H0 Z"/></svg>
+      <svg class="wave wave-2" viewBox="0 0 2880 140" preserveAspectRatio="none"><path d="M0,72 q360,46 720,0 t720,0 t720,0 t720,0 V140 H0 Z"/></svg>
+      <svg class="wave wave-3" viewBox="0 0 2880 140" preserveAspectRatio="none"><path d="M0,76 q360,42 720,0 t720,0 t720,0 t720,0 V140 H0 Z"/></svg>
+    </div>
+    <a class="hero-scroll" href="#maison">Descendre</a>
+  </section>
+
+  <!-- ============================ LA MAISON ============================ -->
+  <section class="section" id="maison" aria-labelledby="titre-maison">
+    <div class="wrap maison-grid">
+      <div class="maison-txt reveal">
+        <span class="section-kicker">La maison</span>
+        <h2 id="titre-maison">Un quai, une cheffe, une Méditerranée</h2>
+        <p>La Riviera est née en <strong>2015</strong> dans une ancienne remise de pêcheurs du quai des Tamaris, entre les pointus amarrés et les tamaris qui donnent leur nom au quai. Vingt-huit couverts au départ, une ardoise, et une idée simple&nbsp;: cuisiner ce que la mer et les collines donnent le matin même.</p>
+        <p>Aux fourneaux, la cheffe <strong>Lucia Ferrandi</strong>, grandie entre Marseille et la côte ligure, compose chaque jour une carte courte où la daurade croise le citron de Menton, où l’huile d’olive de la vallée des Baux nappe les panisses dorées, où le pistou se pile encore au mortier.</p>
+        <p>Ici, pas de carte figée&nbsp;: la criée décide, la saison tranche, et l’ardoise raconte. On vient pour un déjeuner qui s’étire, on reste pour le soleil qui tombe derrière les mâts.</p>
+        <p class="signature">« La mer écrit le menu, moi je ne fais que traduire. » — Lucia Ferrandi</p>
+      </div>
+      <div class="maison-visuel reveal" style="--d:.15s">
+        <svg viewBox="0 0 440 500" role="img" aria-label="Illustration stylisée du bistrot : façade crème sous un soleil terracotta, auvent rayé et pointu amarré devant">
+          <rect width="440" height="500" fill="#F3E7CF"/>
+          <circle cx="330" cy="90" r="52" fill="#C4552D" opacity=".9"/>
+          <circle cx="330" cy="90" r="70" fill="#C4552D" opacity=".15"/>
+          <!-- façade -->
+          <rect x="50" y="150" width="270" height="230" rx="6" fill="#FAF3E7"/>
+          <rect x="50" y="150" width="270" height="26" fill="#1F3A5F"/>
+          <text x="185" y="169" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-style="italic" fill="#FAF3E7">La Riviera</text>
+          <!-- auvent rayé -->
+          <g>
+            <path d="M40 176 h290 l-14 42 h-262 z" fill="#C4552D"/>
+            <path d="M69 176 l-9 42 h29 l9 -42 z M127 176 l-9 42 h29 l9 -42 z M185 176 l-9 42 h29 l9 -42 z M243 176 l-9 42 h29 l9 -42 z M301 176 l-9 42 h29 l9 -42 z" fill="#FAF3E7" opacity=".85"/>
+          </g>
+          <!-- fenêtres et porte -->
+          <rect x="72" y="240" width="70" height="86" rx="4" fill="#1F3A5F"/>
+          <rect x="79" y="247" width="56" height="72" rx="2" fill="#7FA3C4" opacity=".8"/>
+          <rect x="228" y="240" width="70" height="86" rx="4" fill="#1F3A5F"/>
+          <rect x="235" y="247" width="56" height="72" rx="2" fill="#7FA3C4" opacity=".8"/>
+          <rect x="158" y="240" width="54" height="140" rx="4" fill="#6B7A3F"/>
+          <circle cx="202" cy="315" r="4" fill="#FAF3E7"/>
+          <!-- oliviers en pot -->
+          <rect x="100" y="352" width="22" height="28" fill="#C4552D"/>
+          <circle cx="111" cy="336" r="20" fill="#6B7A3F"/>
+          <rect x="248" y="352" width="22" height="28" fill="#C4552D"/>
+          <circle cx="259" cy="336" r="20" fill="#6B7A3F"/>
+          <!-- quai et mer -->
+          <rect x="0" y="380" width="440" height="34" fill="#D9C9A3"/>
+          <rect x="0" y="414" width="440" height="86" fill="#1F3A5F"/>
+          <path d="M0 428 q28 -9 56 0 t56 0 t56 0 t56 0 t56 0 t56 0 t56 0 t56 0" fill="none" stroke="#FAF3E7" stroke-width="3" opacity=".35" stroke-linecap="round"/>
+          <path d="M0 452 q28 -8 56 0 t56 0 t56 0 t56 0 t56 0 t56 0 t56 0 t56 0" fill="none" stroke="#FAF3E7" stroke-width="3" opacity=".2" stroke-linecap="round"/>
+          <!-- pointu -->
+          <g transform="translate(300 430)">
+            <path d="M-52 0 q52 26 104 0 l-14 20 h-76 z" fill="#C4552D"/>
+            <rect x="-3" y="-52" width="5" height="52" fill="#1F3A5F"/>
+            <path d="M2 -52 q30 18 2 40 z" fill="#FAF3E7"/>
+          </g>
+        </svg>
+        <p class="maison-badge">Depuis 2015 sur le quai</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Séparateur branche d'olivier (se dessine au scroll) -->
+  <div class="olive-sep" aria-hidden="true">
+    <svg viewBox="0 0 640 120">
+      <g class="olive-draw">
+        <path class="trait" stroke-width="3.4" d="M28 74 C150 32 300 96 460 56 C520 41 572 44 612 58"/>
+        <path class="trait" stroke-width="2.4" d="M108 56 q-8 -27 -31 -35 q27 3 36 31 z"/>
+        <path class="trait" stroke-width="2.4" d="M178 62 q4 28 26 39 q-27 -1 -32 -35 z"/>
+        <path class="trait" stroke-width="2.4" d="M258 70 q-9 -26 -32 -33 q28 2 38 29 z"/>
+        <path class="trait" stroke-width="2.4" d="M338 68 q5 27 27 37 q-27 0 -33 -33 z"/>
+        <path class="trait" stroke-width="2.4" d="M428 58 q-8 -26 -30 -34 q27 3 36 30 z"/>
+        <path class="trait" stroke-width="2.4" d="M518 46 q6 26 28 35 q-27 0 -34 -31 z"/>
+        <circle class="fruit" cx="148" cy="57" r="5.5"/>
+        <circle class="fruit" cx="392" cy="65" r="5.5"/>
+        <circle class="fruit" cx="576" cy="47" r="5.5"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ============================ MENU ============================ -->
+  <section class="section menu-section" id="menu" aria-labelledby="titre-menu">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-kicker">Le menu</span>
+        <h2 id="titre-menu">Une carte courte, la mer en grand</h2>
+        <p>Produits de la criée de Marseille et des maraîchers des Alpilles. La carte change avec les saisons, les prix restent doux.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Catégories du menu">
+        <button class="tab" role="tab" id="tab-entrees" aria-controls="panel-entrees" aria-selected="true">Entrées</button>
+        <button class="tab" role="tab" id="tab-plats" aria-controls="panel-plats" aria-selected="false" tabindex="-1">Plats</button>
+        <button class="tab" role="tab" id="tab-desserts" aria-controls="panel-desserts" aria-selected="false" tabindex="-1">Desserts</button>
+        <button class="tab" role="tab" id="tab-vins" aria-controls="panel-vins" aria-selected="false" tabindex="-1">Vins</button>
+      </div>
+
+      <div class="panels">
+        <div class="panel" role="tabpanel" id="panel-entrees" aria-labelledby="tab-entrees" tabindex="0">
+          <div class="dish"><div class="dish-top"><span class="dish-name">Panisses croustillantes</span><span class="dish-dots"></span><span class="dish-price">9&nbsp;€</span></div><p class="dish-desc">Aïoli maison au citron confit, fleur de sel de Camargue</p></div>
+          <div class="dish"><div class="dish-top"><span class="dish-name">Tartare de daurade royale</span><span class="dish-dots"></span><span class="dish-price">13&nbsp;€</span></div><p class="dish-desc">Agrumes, huile d’olive de la vallée des Baux, basilic</p></div>
+          <div class="dish"><div class="dish-top"><span class="dish-name">Soupe au pistou de Lucia</span><span class="dish-dots"></span><span class="dish-price">10&nbsp;€</span></div><p class="dish-desc">Légumes du marché, pistou pilé au mortier, parmesan</p></div>
+          <div class="dish"><div class="dish-top"><span class="dish-name">Artichauts en barigoule</span><span class="dish-dots"></span><span class="dish-price">11&nbsp;€</span></div><p class="dish-desc">Petits violets, lard paysan, copeaux de pecorino</p></div>
+          <div class="dish"><div class="dish-top"><span class="dish-name">Anchois de Méditerranée marinés</span><span class="dish-dots"></span><span class="dish-price">8&nbsp;€</span></div><p class="dish-desc">Pain grillé frotté à l’ail, beurre aux algues</p></div>
+          <div class="dish"><div class="dish-top"><span class="dish-name">Burrata des collines</span><span class="dish-dots"></span><span class="dish-price">12&nbsp;€</span></div><p class="dish-desc">Tomates anciennes, pêche rôtie, huile au thym citron</p></div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-plats" aria-labelledby="tab-plats" tabindex="0" hidden>
+          <div class="dish"><div class="dish-top"><span class="dish-name">Bouillabaisse du quai</span><span class="dish-dots"></span><span class="dish-price">34&nbsp;€</span></div><p class="dish-desc">Poissons de roche, rouille safranée, croûtons — sur commande la veille</p></div>
+          <div class="dish"><div class="dish-top"><span class="dish-name">Loup entier grillé</span><span class="dish-dots"></span><span class="dish-price">27&nbsp;€</span></div><p class="dish-desc">Fenouil confit, jus aux olives taggiasche</p></div>
+          <div class="dish"><div class="dish-top"><span class="dish-name">Épaule d’agneau des Alpilles</span><span class="dish-dots"></span><span class="dish-price">25&nbsp;€</span></div><p class="dish-desc">Confite sept heures, jus au romarin, écrasé de pommes de terre</p></div>
+          <div class="dish"><div class="dish-top"><span class="dish-name">Linguine aux palourdes</span><span class="dish-dots"></span><span class="dish-price">21&nbsp;€</span></div><p class="dish-desc">Ail nouveau, persil plat, vin blanc de Cassis</p></div>
+          <div class="dish"><div class="dish-top"><span class="dish-name">Risotto d’épeautre de Sault</span><span class="dish-dots"></span><span class="dish-price">19&nbsp;€</span></div><p class="dish-desc">Artichauts, citron confit, vieux parmesan — végétarien</p></div>
+          <div class="dish"><div class="dish-top"><span class="dish-name">Pêche du jour à l’ardoise</span><span class="dish-dots"></span><span class="dish-price">selon criée</span></div><p class="dish-desc">Entier ou en filet, légumes du moment, vierge d’herbes</p></div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-desserts" aria-labelledby="tab-desserts" tabindex="0" hidden>
+          <div class="dish"><div class="dish-top"><span class="dish-name">Tarte au citron de Menton</span><span class="dish-dots"></span><span class="dish-price">9&nbsp;€</span></div><p class="dish-desc">Meringue au feu, sablé à l’huile d’olive</p></div>
+          <div class="dish"><div class="dish-top"><span class="dish-name">Panna cotta lavande</span><span class="dish-dots"></span><span class="dish-price">8&nbsp;€</span></div><p class="dish-desc">Miel de garrigue, éclats d’amandes de Provence</p></div>
+          <div class="dish"><div class="dish-top"><span class="dish-name">Figues rôties au four</span><span class="dish-dots"></span><span class="dish-price">9&nbsp;€</span></div><p class="dish-desc">Glace au thym, tuile croustillante</p></div>
+          <div class="dish"><div class="dish-top"><span class="dish-name">Navettes &amp; café</span><span class="dish-dots"></span><span class="dish-price">6&nbsp;€</span></div><p class="dish-desc">Navettes à la fleur d’oranger maison, café de la brûlerie du Panier</p></div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-vins" aria-labelledby="tab-vins" tabindex="0" hidden>
+          <div class="dish"><div class="dish-top"><span class="dish-name">Cassis blanc « Calanque »</span><span class="dish-dots"></span><span class="dish-price">42&nbsp;€</span></div><p class="dish-desc">Marsanne-clairette, iodé et floral — l’allié de la pêche du jour</p></div>
+          <div class="dish"><div class="dish-top"><span class="dish-name">Bandol rouge « Les Restanques »</span><span class="dish-dots"></span><span class="dish-price">48&nbsp;€</span></div><p class="dish-desc">Mourvèdre profond, garrigue et fruits noirs</p></div>
+          <div class="dish"><div class="dish-top"><span class="dish-name">Côtes-de-Provence rosé « Pierre d’Azur »</span><span class="dish-dots"></span><span class="dish-price">32&nbsp;€</span></div><p class="dish-desc">Pâle et tendu, l’apéritif du quai</p></div>
+          <div class="dish"><div class="dish-top"><span class="dish-name">IGP Méditerranée « Tamaris »</span><span class="dish-dots"></span><span class="dish-price">26&nbsp;€</span></div><p class="dish-desc">Notre cuvée de soif, rouge léger servi frais</p></div>
+          <div class="dish"><div class="dish-top"><span class="dish-name">Le verre du moment</span><span class="dish-dots"></span><span class="dish-price">6&nbsp;€</span></div><p class="dish-desc">Sélection de la semaine, blanc, rosé ou rouge</p></div>
+          <div class="dish"><div class="dish-top"><span class="dish-name">Pastis artisanal &amp; eau fraîche</span><span class="dish-dots"></span><span class="dish-price">5&nbsp;€</span></div><p class="dish-desc">Parce qu’on est à Marseille, tout de même</p></div>
+        </div>
+      </div>
+
+      <p class="menu-note">Prix nets en euros, service compris. La carte évolue au fil de la criée et des saisons — liste des allergènes disponible en salle.</p>
+    </div>
+  </section>
+
+  <!-- ============================ ARDOISE DU JOUR ============================ -->
+  <section class="section ardoise-section" id="ardoise" aria-labelledby="titre-ardoise">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-kicker">Tous les midis</span>
+        <h2 id="titre-ardoise">L’ardoise du jour</h2>
+      </div>
+      <div class="ardoise-card reveal" style="--d:.1s">
+        <p class="ardoise-date" id="ardoise-date">aujourd’hui</p>
+        <ul class="ardoise-list">
+          <li><span class="plat">Velouté glacé de courgette, chèvre frais &amp; menthe</span><span class="dots"></span><span class="prix">8&nbsp;€</span></li>
+          <li><span class="plat">Filet de maigre rôti, vierge de tomates &amp; câpres</span><span class="dots"></span><span class="prix">18&nbsp;€</span></li>
+          <li><span class="plat">Abricots du Ventoux rôtis au romarin, sablé olive</span><span class="dots"></span><span class="prix">7&nbsp;€</span></li>
+        </ul>
+        <div class="ardoise-formules">
+          <p class="formule"><b>21&nbsp;€</b><span>Entrée + plat<br>ou plat + dessert</span></p>
+          <p class="formule"><b>26&nbsp;€</b><span>Formule complète<br>entrée, plat, dessert</span></p>
+          <p class="formule"><b>39&nbsp;€</b><span>Menu Riviera du soir<br>en 4 temps, au gré de la cheffe</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CHIFFRES CLÉS ============================ -->
+  <section class="section" id="chiffres" aria-labelledby="titre-chiffres">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-kicker">En quelques chiffres</span>
+        <h2 id="titre-chiffres">La Riviera, jour après jour</h2>
+      </div>
+      <div class="stats-grid stagger">
+        <div class="stat reveal"><p class="stat-num"><span class="compteur" data-cible="120">0</span></p><p class="stat-label">couverts servis chaque jour</p></div>
+        <div class="stat reveal"><p class="stat-num"><span class="compteur" data-cible="11">0</span><sup>&nbsp;ans</sup></p><p class="stat-label">au bord de l’eau depuis 2015</p></div>
+        <div class="stat reveal"><p class="stat-num"><span class="compteur" data-cible="68">0</span></p><p class="stat-label">vins de la carte, tous de la région</p></div>
+        <div class="stat reveal"><p class="stat-num"><span class="compteur" data-cible="14">0</span></p><p class="stat-label">producteurs et pêcheurs partenaires</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Séparateur branche d'olivier (se dessine au scroll) -->
+  <div class="olive-sep" aria-hidden="true">
+    <svg viewBox="0 0 640 120">
+      <g class="olive-draw">
+        <path class="trait" stroke-width="3.4" d="M28 58 C170 92 320 30 470 66 C530 80 578 74 612 60"/>
+        <path class="trait" stroke-width="2.4" d="M118 70 q-6 -27 -28 -37 q27 5 34 33 z"/>
+        <path class="trait" stroke-width="2.4" d="M198 60 q6 27 28 37 q-27 -2 -34 -33 z"/>
+        <path class="trait" stroke-width="2.4" d="M288 56 q-7 -26 -29 -35 q27 4 35 31 z"/>
+        <path class="trait" stroke-width="2.4" d="M368 58 q6 26 28 36 q-27 -1 -34 -32 z"/>
+        <path class="trait" stroke-width="2.4" d="M458 64 q-7 -26 -29 -34 q27 3 35 30 z"/>
+        <path class="trait" stroke-width="2.4" d="M540 74 q7 24 29 32 q-27 1 -35 -28 z"/>
+        <circle class="fruit" cx="158" cy="66" r="5.5"/>
+        <circle class="fruit" cx="410" cy="60" r="5.5"/>
+        <circle class="fruit" cx="586" cy="70" r="5.5"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ============================ AVIS ============================ -->
+  <section class="section" id="avis" aria-labelledby="titre-avis">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-kicker">Ils en parlent</span>
+        <h2 id="titre-avis">Le mot des habitués</h2>
+        <p>Trois avis parmi ceux qu’on nous glisse en partant — fictifs, comme tout le reste de cette page de démonstration.</p>
+      </div>
+      <div class="avis-grid stagger">
+        <article class="avis-card reveal">
+          <p class="stars" role="img" aria-label="Note : 5 étoiles sur 5">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 6.8L12 17.5 5.8 21l1.4-6.8L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 6.8L12 17.5 5.8 21l1.4-6.8L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 6.8L12 17.5 5.8 21l1.4-6.8L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 6.8L12 17.5 5.8 21l1.4-6.8L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 6.8L12 17.5 5.8 21l1.4-6.8L2 9.4l7-.8z"/></svg>
+          </p>
+          <p class="avis-txt">La bouillabaisse commandée la veille valait chaque minute d’attente. On voyait les pointus par la fenêtre, la rouille était parfaite, et le Cassis blanc conseillé par le sommelier tombait juste.</p>
+          <p class="avis-auteur"><span class="avatar" aria-hidden="true">CR</span><span><b>Camille R.</b><span>Habituée du quartier — juin 2026</span></span></p>
+        </article>
+        <article class="avis-card reveal">
+          <p class="stars" role="img" aria-label="Note : 5 étoiles sur 5">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 6.8L12 17.5 5.8 21l1.4-6.8L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 6.8L12 17.5 5.8 21l1.4-6.8L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 6.8L12 17.5 5.8 21l1.4-6.8L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 6.8L12 17.5 5.8 21l1.4-6.8L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 6.8L12 17.5 5.8 21l1.4-6.8L2 9.4l7-.8z"/></svg>
+          </p>
+          <p class="avis-txt">Formule du midi imbattable : velouté glacé, maigre rôti, abricots au romarin. Service souriant même en plein coup de feu, et l’ardoise change vraiment tous les jours. Mon QG de pause déjeuner.</p>
+          <p class="avis-auteur"><span class="avatar" aria-hidden="true">TM</span><span><b>Théo M.</b><span>Travaille sur le port — mai 2026</span></span></p>
+        </article>
+        <article class="avis-card reveal">
+          <p class="stars" role="img" aria-label="Note : 4 étoiles sur 5">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 6.8L12 17.5 5.8 21l1.4-6.8L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 6.8L12 17.5 5.8 21l1.4-6.8L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 6.8L12 17.5 5.8 21l1.4-6.8L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 6.8L12 17.5 5.8 21l1.4-6.8L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" style="opacity:.25"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 6.8L12 17.5 5.8 21l1.4-6.8L2 9.4l7-.8z"/></svg>
+          </p>
+          <p class="avis-txt">Venus un samedi soir sans réserver, on a patienté vingt minutes au comptoir — pastis offert. Le loup grillé au fenouil et la tarte au citron de Menton ont tout fait oublier. Réservez, tout simplement.</p>
+          <p class="avis-auteur"><span class="avatar" aria-hidden="true">NB</span><span><b>Nadia B.</b><span>De passage à Marseille — avril 2026</span></span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ INFOS PRATIQUES ============================ -->
+  <section class="section infos-section" id="infos" aria-labelledby="titre-infos">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-kicker">Infos pratiques</span>
+        <h2 id="titre-infos">Venir à La Riviera</h2>
+        <p>Sur le quai des Tamaris, à deux pas du Vieux-Port. Réservation conseillée le week-end, indispensable pour la bouillabaisse.</p>
+      </div>
+      <div class="infos-grid">
+        <div class="infos-card reveal">
+          <h3>Horaires <span class="badge-etat" id="badge-etat">…</span></h3>
+          <p class="etat-detail" id="etat-detail" aria-live="polite"></p>
+          <ul class="horaires">
+            <li><b>Lundi</b><span class="ferme-txt">Fermé — relâche</span></li>
+            <li><b>Mardi — Samedi</b><span>12h–14h30 · 19h–22h30</span></li>
+            <li><b>Dimanche</b><span>12h–15h (déjeuner uniquement)</span></li>
+          </ul>
+          <div class="contact-lignes">
+            <a class="contact-ligne" href="tel:+33465719912">
+              <span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+              <span><span class="contact-val">04 65 71 99 12</span><br><span class="contact-sub">Réservations de 10h à 22h (numéro fictif)</span></span>
+            </a>
+            <a class="contact-ligne" href="mailto:contact@lariviera-bistrot.fr">
+              <span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+              <span><span class="contact-val">contact@lariviera-bistrot.fr</span><br><span class="contact-sub">Groupes, privatisations, questions (adresse fictive)</span></span>
+            </a>
+            <span class="contact-ligne">
+              <span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+              <span><span class="contact-val">18 quai des Tamaris, 13007 Marseille</span><br><span class="contact-sub">Adresse imaginaire, comme le reste du site</span></span>
+            </span>
+          </div>
+        </div>
+        <div class="reveal" style="--d:.15s">
+          <svg class="plan-svg" viewBox="0 0 440 360" role="img" aria-label="Plan stylisé et imaginaire : le bistrot marqué d’un repère terracotta sur le quai des Tamaris, face à la mer">
+            <rect width="440" height="360" fill="#EFE6D2"/>
+            <path d="M0 245 Q110 205 220 240 T440 235 V360 H0 Z" fill="#1F3A5F"/>
+            <path d="M0 258 Q110 222 220 252 T440 250" fill="none" stroke="#FAF3E7" stroke-width="3" opacity=".3"/>
+            <path d="M0 285 Q110 252 220 280 T440 278" fill="none" stroke="#FAF3E7" stroke-width="3" opacity=".18"/>
+            <!-- rues -->
+            <path d="M0 120 H440" stroke="#FAF3E7" stroke-width="16"/>
+            <path d="M90 0 V232" stroke="#FAF3E7" stroke-width="14"/>
+            <path d="M300 0 V228" stroke="#FAF3E7" stroke-width="14"/>
+            <path d="M0 208 Q110 176 220 204 T440 200" stroke="#FAF3E7" stroke-width="20" fill="none"/>
+            <!-- pâtés de maisons -->
+            <rect x="14" y="16" width="58" height="86" rx="6" fill="#DccFA9" opacity=".9"/>
+            <rect x="112" y="16" width="168" height="86" rx="6" fill="#DCCFA9"/>
+            <rect x="322" y="16" width="102" height="86" rx="6" fill="#DCCFA9"/>
+            <rect x="14" y="142" width="58" height="48" rx="6" fill="#DCCFA9"/>
+            <rect x="112" y="140" width="168" height="46" rx="6" fill="#DCCFA9"/>
+            <rect x="322" y="138" width="102" height="46" rx="6" fill="#DCCFA9"/>
+            <!-- oliviers du quai -->
+            <circle cx="140" cy="222" r="8" fill="#6B7A3F"/>
+            <circle cx="250" cy="220" r="8" fill="#6B7A3F"/>
+            <circle cx="356" cy="216" r="8" fill="#6B7A3F"/>
+            <!-- bateau -->
+            <g transform="translate(340 300)">
+              <path d="M-26 0 q26 14 52 0 l-8 12 h-36 z" fill="#C4552D"/>
+              <rect x="-2" y="-30" width="4" height="30" fill="#FAF3E7"/>
+              <path d="M2 -30 q18 11 2 24 z" fill="#FAF3E7"/>
+            </g>
+            <!-- repère du bistrot -->
+            <g transform="translate(196 196)">
+              <path d="M0 34 C-20 12 -22 -8 0 -18 C22 -8 20 12 0 34z" fill="#C4552D"/>
+              <circle cx="0" cy="-2" r="8" fill="#FAF3E7"/>
+            </g>
+            <text x="196" y="252" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="15" fill="#FAF3E7">Quai des Tamaris</text>
+            <text x="196" y="330" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="14" fill="#FAF3E7" opacity=".7">Plan imaginaire — site de démonstration</text>
+          </svg>
+          <p class="acces-note">Accès (fictif) : métro Vieux-Port puis 8 minutes à pied le long des quais, ou bus 83 arrêt « Tamaris ». Terrasse de 40 places aux beaux jours, chiens sages bienvenus.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================ PIED DE PAGE ============================ -->
+<footer class="site-footer">
+  <svg class="footer-wave" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1440 V10 Q1260 46 1080 18 T720 22 T360 16 T0 24 Z"/></svg>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">La <em>Riviera</em></p>
+        <p>Bistrot méditerranéen imaginé au bord de l’eau : cuisine de la criée, légumes de Provence et vins de la côte, servis avec l’accent.</p>
+      </div>
+      <div>
+        <h3>Sur le quai</h3>
+        <ul class="footer-list">
+          <li>18 quai des Tamaris</li>
+          <li>13007 Marseille</li>
+          <li><a href="tel:+33465719912">04 65 71 99 12</a></li>
+          <li><a href="mailto:contact@lariviera-bistrot.fr">contact@lariviera-bistrot.fr</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Horaires</h3>
+        <ul class="footer-list">
+          <li>Mardi–samedi : 12h–14h30, 19h–22h30</li>
+          <li>Dimanche : 12h–15h</li>
+          <li>Lundi : relâche</li>
+          <li><a href="#menu">Voir le menu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fiction-banner">Site fictif — démonstration créative. Entreprise, coordonnées et avis inventés.</p>
+    <div class="footer-bottom">
+      <p>© <span id="annee">2026</span> La Riviera (établissement fictif) — Tous droits réservés, pour de faux.</p>
+      <p>Aucune donnée collectée · Aucun cookie · Pages conçues sans photo, tout en dégradés et SVG</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var reduitMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- En-tête : ombre au scroll ---------- */
+  var header = document.querySelector('.site-header');
+  function majHeader(){
+    header.classList.toggle('is-scrolled', window.scrollY > 12);
+  }
+  majHeader();
+  window.addEventListener('scroll', majHeader, {passive:true});
+
+  /* ---------- Menu burger ---------- */
+  var burger = document.querySelector('.burger');
+  var navLinks = document.getElementById('menu-nav');
+  if (burger && navLinks){
+    burger.addEventListener('click', function(){
+      var ouvert = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-expanded', String(!ouvert));
+      burger.setAttribute('aria-label', ouvert ? 'Ouvrir le menu de navigation' : 'Fermer le menu de navigation');
+      navLinks.classList.toggle('is-open', !ouvert);
+    });
+    navLinks.addEventListener('click', function(e){
+      if (e.target.closest('a')){
+        burger.setAttribute('aria-expanded','false');
+        burger.setAttribute('aria-label','Ouvrir le menu de navigation');
+        navLinks.classList.remove('is-open');
+      }
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && navLinks.classList.contains('is-open')){
+        burger.setAttribute('aria-expanded','false');
+        navLinks.classList.remove('is-open');
+        burger.focus();
+      }
+    });
+  }
+
+  /* ---------- Parallax doux du héros ---------- */
+  var couches = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
+  if (!reduitMotion && couches.length){
+    var enAttente = false;
+    function parallax(){
+      var y = window.scrollY;
+      if (y < window.innerHeight * 1.2){
+        couches.forEach(function(el){
+          var v = parseFloat(el.getAttribute('data-parallax')) || 0;
+          el.style.transform = 'translateY(' + (y * v) + 'px)';
+        });
+      }
+      enAttente = false;
+    }
+    window.addEventListener('scroll', function(){
+      if (!enAttente){
+        enAttente = true;
+        window.requestAnimationFrame(parallax);
+      }
+    }, {passive:true});
+  }
+
+  /* ---------- Reveals en cascade (IntersectionObserver) ---------- */
+  document.querySelectorAll('.stagger').forEach(function(groupe){
+    Array.prototype.forEach.call(groupe.children, function(enfant, i){
+      enfant.style.setProperty('--d', (i * 0.12) + 's');
+    });
+  });
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduitMotion){
+    var obsReveal = new IntersectionObserver(function(entrees){
+      entrees.forEach(function(en){
+        if (en.isIntersecting){
+          en.target.classList.add('is-visible');
+          obsReveal.unobserve(en.target);
+        }
+      });
+    }, {threshold:0.15, rootMargin:'0px 0px -40px 0px'});
+    reveals.forEach(function(el){ obsReveal.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  /* ---------- Onglets du menu (slide + fade, clavier) ---------- */
+  var onglets = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var indexActif = 0;
+  function activerOnglet(nouvelIndex, focaliser){
+    if (nouvelIndex === indexActif) return;
+    var direction = nouvelIndex > indexActif ? '26px' : '-26px';
+    onglets.forEach(function(tab, i){
+      var actif = i === nouvelIndex;
+      tab.setAttribute('aria-selected', String(actif));
+      tab.tabIndex = actif ? 0 : -1;
+      var panneau = document.getElementById(tab.getAttribute('aria-controls'));
+      if (!panneau) return;
+      if (actif){
+        panneau.hidden = false;
+        panneau.style.setProperty('--slide-from', direction);
+        panneau.style.animation = 'none';
+        void panneau.offsetWidth; /* relance l'animation */
+        panneau.style.animation = '';
+      } else {
+        panneau.hidden = true;
+      }
+    });
+    indexActif = nouvelIndex;
+    if (focaliser) onglets[nouvelIndex].focus();
+  }
+  onglets.forEach(function(tab, i){
+    tab.addEventListener('click', function(){ activerOnglet(i, false); });
+    tab.addEventListener('keydown', function(e){
+      var cible = null;
+      if (e.key === 'ArrowRight') cible = (i + 1) % onglets.length;
+      else if (e.key === 'ArrowLeft') cible = (i - 1 + onglets.length) % onglets.length;
+      else if (e.key === 'Home') cible = 0;
+      else if (e.key === 'End') cible = onglets.length - 1;
+      if (cible !== null){
+        e.preventDefault();
+        activerOnglet(cible, true);
+      }
+    });
+  });
+
+  /* ---------- Compteurs animés ---------- */
+  var compteurs = document.querySelectorAll('.compteur');
+  function animerCompteur(el){
+    var cible = parseInt(el.getAttribute('data-cible'), 10) || 0;
+    if (reduitMotion){ el.textContent = cible; return; }
+    var duree = 1600;
+    var depart = null;
+    function pas(t){
+      if (depart === null) depart = t;
+      var p = Math.min((t - depart) / duree, 1);
+      var ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(cible * ease);
+      if (p < 1) window.requestAnimationFrame(pas);
+    }
+    window.requestAnimationFrame(pas);
+  }
+  if ('IntersectionObserver' in window){
+    var obsCompteur = new IntersectionObserver(function(entrees){
+      entrees.forEach(function(en){
+        if (en.isIntersecting){
+          animerCompteur(en.target);
+          obsCompteur.unobserve(en.target);
+        }
+      });
+    }, {threshold:0.6});
+    compteurs.forEach(function(el){ obsCompteur.observe(el); });
+  } else {
+    compteurs.forEach(function(el){ el.textContent = el.getAttribute('data-cible'); });
+  }
+
+  /* ---------- Branche d'olivier qui se dessine au scroll ---------- */
+  var separateurs = Array.prototype.slice.call(document.querySelectorAll('.olive-sep'));
+  separateurs.forEach(function(sep){
+    var traits = Array.prototype.slice.call(sep.querySelectorAll('.trait'));
+    var fruits = Array.prototype.slice.call(sep.querySelectorAll('.fruit'));
+    traits.forEach(function(chemin){
+      var lg = chemin.getTotalLength();
+      chemin.dataset.longueur = lg;
+      if (!reduitMotion){
+        chemin.style.strokeDasharray = lg;
+        chemin.style.strokeDashoffset = lg;
+      }
+    });
+    sep._traits = traits;
+    sep._fruits = fruits;
+  });
+  function dessinerOliviers(){
+    if (reduitMotion){
+      separateurs.forEach(function(sep){
+        sep._fruits.forEach(function(f){ f.style.opacity = 1; });
+      });
+      return;
+    }
+    var vh = window.innerHeight;
+    separateurs.forEach(function(sep){
+      var r = sep.getBoundingClientRect();
+      if (r.top > vh || r.bottom < 0) return;
+      var progression = Math.min(Math.max((vh - r.top) / (vh * 0.65), 0), 1);
+      sep._traits.forEach(function(chemin, i){
+        var debut = i * 0.07;
+        var local = Math.min(Math.max((progression - debut) / (1 - debut), 0), 1);
+        var lg = parseFloat(chemin.dataset.longueur);
+        chemin.style.strokeDashoffset = lg * (1 - local);
+      });
+      sep._fruits.forEach(function(fruit){
+        fruit.style.opacity = progression > 0.85 ? 1 : 0;
+      });
+    });
+  }
+  if (separateurs.length){
+    var attenteOlive = false;
+    function planifierOlive(){
+      if (!attenteOlive){
+        attenteOlive = true;
+        window.requestAnimationFrame(function(){
+          dessinerOliviers();
+          attenteOlive = false;
+        });
+      }
+    }
+    window.addEventListener('scroll', planifierOlive, {passive:true});
+    window.addEventListener('resize', planifierOlive, {passive:true});
+    dessinerOliviers();
+  }
+
+  /* ---------- Ardoise : date du jour ---------- */
+  var dateArdoise = document.getElementById('ardoise-date');
+  if (dateArdoise){
+    dateArdoise.textContent = new Date().toLocaleDateString('fr-FR', {
+      weekday:'long', day:'numeric', month:'long'
+    });
+  }
+
+  /* ---------- Badge ouvert / fermé ---------- */
+  /* Créneaux en minutes depuis minuit — 0 = dimanche */
+  var creneaux = {
+    0: [[720, 900]],                 /* dimanche : 12h–15h */
+    1: [],                           /* lundi : fermé */
+    2: [[720, 870],[1140, 1350]],    /* mardi : 12h–14h30, 19h–22h30 */
+    3: [[720, 870],[1140, 1350]],
+    4: [[720, 870],[1140, 1350]],
+    5: [[720, 870],[1140, 1350]],
+    6: [[720, 870],[1140, 1350]]
+  };
+  var joursNoms = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+  function fmtHeure(min){
+    var h = Math.floor(min / 60), m = min % 60;
+    return h + 'h' + (m ? String(m).padStart(2,'0') : '');
+  }
+  function majBadge(){
+    var badge = document.getElementById('badge-etat');
+    var detail = document.getElementById('etat-detail');
+    if (!badge || !detail) return;
+    var mtn = new Date();
+    var jour = mtn.getDay();
+    var minutes = mtn.getHours() * 60 + mtn.getMinutes();
+    var ouvertJusqua = null;
+    (creneaux[jour] || []).forEach(function(c){
+      if (minutes >= c[0] && minutes < c[1]) ouvertJusqua = c[1];
+    });
+    if (ouvertJusqua !== null){
+      badge.textContent = 'Ouvert';
+      badge.className = 'badge-etat ouvert';
+      detail.textContent = 'Le bistrot est ouvert — service jusqu’à ' + fmtHeure(ouvertJusqua) + '.';
+      return;
+    }
+    /* Chercher la prochaine ouverture sur 7 jours */
+    for (var d = 0; d < 7; d++){
+      var j = (jour + d) % 7;
+      var liste = creneaux[j] || [];
+      for (var k = 0; k < liste.length; k++){
+        var debut = liste[k][0];
+        if (d === 0 && debut <= minutes) continue;
+        badge.textContent = 'Fermé';
+        badge.className = 'badge-etat ferme';
+        var quand = d === 0 ? 'aujourd’hui' : (d === 1 ? 'demain' : joursNoms[j]);
+        detail.textContent = 'Le bistrot est fermé — réouverture ' + quand + ' à ' + fmtHeure(debut) + '.';
+        return;
+      }
+    }
+    badge.textContent = 'Fermé';
+    badge.className = 'badge-etat ferme';
+    detail.textContent = 'Le bistrot est fermé pour le moment.';
+  }
+  majBadge();
+  window.setInterval(majBadge, 60000);
+
+  /* ---------- Année du copyright ---------- */
+  var annee = document.getElementById('annee');
+  if (annee) annee.textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

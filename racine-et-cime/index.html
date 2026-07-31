@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Racine & Cime, paysagistes à Simiane-Collongue : création de jardins méditerranéens, entretien annuel, élagage doux et arrosage intégré entre Aix-en-Provence et Marseille. Site fictif de démonstration.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2F5233">
+<title>Racine &amp; Cime — Paysagiste à Simiane-Collongue</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F6F3EA'/%3E%3Cpath d='M32 8C18 20 13 36 17 52c17 5 33-2 39-22C51 17 42 10 32 8Z' fill='%232F5233'/%3E%3Cpath d='M23 47c7-12 15-21 26-30' stroke='%23F6F3EA' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   Racine & Cime — site fictif de démonstration
+   Palette : sapin #2F5233 / sauge #7BA05B / terre #8B5E3C / crème #F6F3EA
+   ========================================================== */
+:root{
+  --sapin:#2F5233;
+  --sapin-fonce:#22402A;
+  --sauge:#7BA05B;
+  --sauge-clair:#A8C48A;
+  --terre:#8B5E3C;
+  --terre-clair:#C8A887;
+  --creme:#F6F3EA;
+  --creme-2:#FBF9F2;
+  --encre:#26332A;
+  --blob-a:58% 42% 45% 55% / 52% 48% 60% 40%;
+  --blob-b:44% 56% 58% 42% / 46% 54% 42% 58%;
+  --ombre:0 14px 34px rgba(38,51,42,.12);
+  --transition-pousse:.7s cubic-bezier(.34,1.45,.64,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5.2rem}
+body{
+  font-family:"Nunito Sans",system-ui,sans-serif;
+  background:var(--creme);
+  color:var(--encre);
+  line-height:1.65;
+  font-size:1.0625rem;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{
+  font-family:"Fraunces",Georgia,serif;
+  font-optical-sizing:auto;
+  color:var(--sapin);
+  line-height:1.15;
+  font-weight:600;
+}
+img,svg{max-width:100%;display:block}
+a{color:var(--sapin)}
+:focus-visible{outline:3px solid var(--terre);outline-offset:3px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:1rem;top:-4rem;z-index:200;background:var(--sapin);color:var(--creme);padding:.6rem 1.1rem;border-radius:999px;text-decoration:none;transition:top .25s ease}
+.skip:focus{top:1rem}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+section{position:relative}
+.section-pad{padding:4.5rem 0}
+@media(min-width:860px){.section-pad{padding:6rem 0}}
+.eyebrow{
+  display:inline-block;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  font-size:.78rem;color:var(--terre);margin-bottom:.8rem;
+}
+.h2{font-size:clamp(1.7rem,4.2vw,2.6rem);margin-bottom:1rem}
+.lead{max-width:46rem;color:#44523f;margin-bottom:2.4rem}
+
+/* ---------- Reveals (IntersectionObserver) ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .75s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Header / nav ---------- */
+header.site{
+  position:sticky;top:0;z-index:100;
+  background:rgba(246,243,234,.88);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(47,82,51,.12);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none}
+.brand svg{width:38px;height:38px;flex:none}
+.brand b{font-family:"Fraunces",serif;font-optical-sizing:auto;font-weight:700;font-size:1.25rem;color:var(--sapin);letter-spacing:.01em}
+.brand small{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--terre);font-weight:700}
+.menu{position:fixed;inset:0;background:var(--sapin-fonce);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.4rem;
+  transform:translateY(-102%);transition:transform .45s cubic-bezier(.4,0,.2,1);z-index:90}
+.menu a{color:var(--creme);text-decoration:none;font-family:"Fraunces",serif;font-size:1.6rem;padding:.55rem 1.2rem;border-radius:14px}
+.menu a:hover{color:var(--sauge-clair)}
+.menu .menu-cta{margin-top:1.2rem;background:var(--sauge);color:var(--sapin-fonce);font-family:"Nunito Sans",sans-serif;font-weight:700;font-size:1rem;border-radius:999px}
+body.menu-open .menu{transform:translateY(0)}
+body.menu-open{overflow:hidden}
+.burger{
+  z-index:110;position:relative;
+  width:46px;height:46px;border:none;background:transparent;cursor:pointer;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;border-radius:12px;
+}
+.burger span{display:block;width:26px;height:3px;border-radius:2px;background:var(--sapin);transition:transform .35s ease,opacity .25s ease,background .3s ease}
+body.menu-open .burger span{background:var(--creme)}
+body.menu-open .burger span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+body.menu-open .burger span:nth-child(2){opacity:0}
+body.menu-open .burger span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+@media(min-width:900px){
+  .burger{display:none}
+  .menu{position:static;transform:none;background:none;flex-direction:row;gap:.2rem;overflow:visible}
+  .menu a{color:var(--encre);font-family:"Nunito Sans",sans-serif;font-weight:600;font-size:.95rem;padding:.45rem .75rem;position:relative}
+  .menu a:hover{color:var(--sapin)}
+  .menu a::after{content:"";position:absolute;left:.75rem;right:.75rem;bottom:.2rem;height:2px;border-radius:2px;background:var(--sauge);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+  .menu a:hover::after,.menu a:focus-visible::after{transform:scaleX(1)}
+  .menu .menu-cta{margin-top:0;margin-left:.6rem;background:var(--sapin);color:var(--creme);padding:.55rem 1.15rem}
+  .menu .menu-cta:hover{background:var(--sapin-fonce);color:var(--creme)}
+  .menu .menu-cta::after{display:none}
+}
+
+/* ---------- Boutons ---------- */
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.85rem 1.6rem;border-radius:999px;
+  text-decoration:none;font-weight:700;font-size:1rem;transition:transform .25s ease,box-shadow .25s ease,background .25s ease;border:2px solid transparent}
+.btn svg{width:19px;height:19px}
+.btn-plein{background:var(--sapin);color:var(--creme);box-shadow:0 10px 24px rgba(47,82,51,.28)}
+.btn-plein:hover{background:var(--sapin-fonce);transform:translateY(-2px)}
+.btn-ligne{border-color:var(--sapin);color:var(--sapin);background:transparent}
+.btn-ligne:hover{background:rgba(123,160,91,.14);transform:translateY(-2px)}
+.btn-creme{background:var(--creme);color:var(--sapin);box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.btn-creme:hover{transform:translateY(-2px)}
+
+/* ---------- Liane de scroll ---------- */
+.vine{position:fixed;top:0;left:12px;height:100vh;width:46px;z-index:1;pointer-events:none;display:none}
+@media(min-width:1180px){.vine{display:block}}
+.vine .tige{stroke-dasharray:1;stroke-dashoffset:1}
+.vine .vleaf{opacity:0;transition:opacity .8s ease,transform .8s ease;transform:scale(.4);transform-origin:center;transform-box:fill-box}
+.vine .vleaf.on{opacity:.95;transform:scale(1)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;padding:5rem 0 6.5rem;
+  background:linear-gradient(165deg,#EFEFDC 0%,var(--creme) 45%,#EAEDDB 100%)}
+.hero .wrap{position:relative;z-index:4}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:rgba(123,160,91,.16);
+  border:1px solid rgba(123,160,91,.4);color:var(--sapin);font-weight:700;font-size:.82rem;
+  letter-spacing:.08em;text-transform:uppercase;padding:.45rem 1rem;border-radius:999px;margin-bottom:1.4rem}
+.hero-eyebrow svg{width:15px;height:15px}
+.hero h1{font-size:clamp(2.15rem,6vw,3.9rem);font-weight:700;max-width:15em;margin-bottom:1.3rem}
+.hero h1 em{font-style:italic;color:var(--terre);font-weight:500}
+.hero p.pitch{max-width:36rem;font-size:1.13rem;color:#44523f;margin-bottom:2.2rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-bottom:2.6rem}
+.hero-badges{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;color:var(--sapin);font-weight:700;font-size:.92rem}
+.hero-badges span{display:inline-flex;align-items:center;gap:.45rem}
+.hero-badges svg{width:17px;height:17px;flex:none}
+/* blobs décoratifs */
+.blob{position:absolute;pointer-events:none;filter:blur(2px);z-index:1}
+.blob-1{width:46vw;max-width:560px;aspect-ratio:1;right:-14vw;top:-10vh;background:radial-gradient(circle at 35% 35%,rgba(123,160,91,.34),rgba(123,160,91,.06) 70%);border-radius:var(--blob-a);animation:blobMorph 22s ease-in-out infinite alternate}
+.blob-2{width:34vw;max-width:420px;aspect-ratio:1;left:-12vw;bottom:-16vh;background:radial-gradient(circle at 60% 40%,rgba(139,94,60,.2),rgba(139,94,60,.04) 70%);border-radius:var(--blob-b);animation:blobMorph 27s ease-in-out infinite alternate-reverse}
+@keyframes blobMorph{
+  0%{border-radius:var(--blob-a);transform:rotate(0deg) scale(1)}
+  50%{border-radius:var(--blob-b);transform:rotate(9deg) scale(1.05)}
+  100%{border-radius:var(--blob-a);transform:rotate(-6deg) scale(.97)}
+}
+/* feuilles flottantes */
+.leaves{position:absolute;inset:0;z-index:2;pointer-events:none}
+.leaf{position:absolute;width:calc(34px * var(--s,1));opacity:var(--o,.8);
+  animation:leafFloat var(--d,14s) ease-in-out var(--delay,0s) infinite,
+            leafDrift calc(var(--d,14s) * 1.8) ease-in-out var(--delay,0s) infinite alternate}
+.leaf svg{width:100%;height:auto}
+@keyframes leafFloat{
+  0%{transform:translate3d(0,0,0) rotate(var(--r,0deg))}
+  25%{transform:translate3d(16px,-20px,0) rotate(calc(var(--r,0deg) + 9deg))}
+  50%{transform:translate3d(-12px,-38px,0) rotate(calc(var(--r,0deg) - 7deg))}
+  75%{transform:translate3d(12px,-18px,0) rotate(calc(var(--r,0deg) + 5deg))}
+  100%{transform:translate3d(0,0,0) rotate(var(--r,0deg))}
+}
+@keyframes leafDrift{
+  from{margin-left:0}
+  to{margin-left:calc(38px * var(--dx,1))}
+}
+
+/* ---------- Séparateur organique ---------- */
+.divider{display:block;width:100%;height:64px}
+.divider path{fill:var(--creme-2)}
+.divider.vers-creme path{fill:var(--creme)}
+.divider.vers-sapin path{fill:var(--sapin-fonce)}
+
+/* ---------- Services ---------- */
+.services{background:var(--creme-2)}
+.grille-services{display:grid;gap:1.4rem;grid-template-columns:1fr}
+@media(min-width:640px){.grille-services{grid-template-columns:1fr 1fr}}
+@media(min-width:1020px){.grille-services{grid-template-columns:repeat(4,1fr)}}
+.carte{
+  background:#FFFEF9;border:1px solid rgba(47,82,51,.1);padding:1.8rem 1.5rem;
+  border-radius:26px 30px 26px 34px/32px 26px 34px 26px;
+  box-shadow:var(--ombre);
+  opacity:0;transform:translateY(30px) scale(.86) rotate(-2.5deg);
+  transition:opacity .55s ease,transform var(--transition-pousse),box-shadow .3s ease;
+  transition-delay:calc(var(--i,0) * 110ms);
+}
+.grille-services.in .carte{opacity:1;transform:none}
+.carte:hover{box-shadow:0 20px 44px rgba(38,51,42,.16)}
+.carte .icone{
+  width:72px;height:72px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(140deg,rgba(123,160,91,.22),rgba(123,160,91,.08));
+  border-radius:var(--blob-a);margin-bottom:1.2rem;color:var(--sapin);
+}
+.carte .icone svg{width:44px;height:44px}
+.carte h3{font-size:1.25rem;margin-bottom:.6rem}
+.carte p{font-size:.97rem;color:#4a5745}
+
+/* ---------- Avant / Après ---------- */
+.compare-sec{background:var(--creme-2);padding-top:0}
+.compare{
+  position:relative;max-width:900px;margin-inline:auto;
+  aspect-ratio:16/10;max-height:500px;overflow:hidden;
+  border-radius:34px 42px 38px 46px/44px 36px 48px 38px;
+  box-shadow:0 24px 60px rgba(38,51,42,.24);
+  touch-action:pan-y;cursor:ew-resize;
+  --pos:50%;
+}
+.scene{position:absolute;inset:0}
+.scene svg{width:100%;height:100%}
+.scene .tag{position:absolute;top:16px;font-weight:800;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.4rem .95rem;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.scene-avant .tag{right:16px;background:rgba(255,255,255,.85);color:#6b5f45}
+.scene-apres .tag{left:16px;background:var(--sapin);color:var(--creme)}
+.scene-apres{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.poignee{
+  position:absolute;top:0;bottom:0;left:var(--pos);transform:translateX(-50%);
+  width:48px;display:flex;align-items:center;justify-content:center;
+  cursor:ew-resize;touch-action:none;background:transparent;border:none;padding:0;
+}
+.poignee .barre{position:absolute;top:0;bottom:0;left:50%;width:3px;transform:translateX(-50%);
+  background:var(--creme);box-shadow:0 0 0 1px rgba(38,51,42,.25)}
+.poignee .grip{
+  position:relative;width:48px;height:48px;border-radius:50%;
+  background:var(--creme);border:3px solid var(--sapin);color:var(--sapin);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 18px rgba(0,0,0,.3);transition:transform .2s ease;
+}
+.poignee .grip svg{width:24px;height:24px}
+.poignee:hover .grip{transform:scale(1.08)}
+.poignee:focus-visible{outline:none}
+.poignee:focus-visible .grip{outline:3px solid var(--terre);outline-offset:3px}
+.compare-aide{max-width:900px;margin:1rem auto 0;font-size:.9rem;color:#5b6754;display:flex;align-items:center;gap:.55rem}
+.compare-aide svg{width:18px;height:18px;flex:none}
+
+/* ---------- Saisons / timeline ---------- */
+.saisons{background:var(--creme)}
+.timeline{position:relative;padding-left:52px;max-width:760px}
+.tl-track{position:absolute;left:16px;top:10px;bottom:10px;width:4px;border-radius:4px;background:#DFD9C6;overflow:hidden}
+.tl-fill{position:absolute;left:0;top:0;width:100%;height:0%;border-radius:4px;
+  background:linear-gradient(var(--sauge),var(--sapin));transition:height .25s linear}
+.saison{position:relative;padding-bottom:2.6rem}
+.saison:last-child{padding-bottom:.4rem}
+.saison .pastille{
+  position:absolute;left:-52px;top:0;width:40px;height:40px;border-radius:50%;
+  background:var(--creme);border:3px solid var(--sauge);color:var(--sapin);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(38,51,42,.14);
+}
+.saison .pastille svg{width:21px;height:21px}
+.saison h3{font-size:1.35rem;margin-bottom:.15rem}
+.saison h3 small{display:block;font-family:"Nunito Sans",sans-serif;font-size:.8rem;font-weight:800;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--terre);margin-bottom:.25rem}
+.saison p{color:#4a5745;max-width:40rem}
+
+/* ---------- Engagements éco ---------- */
+.eco{background:var(--sapin-fonce);color:var(--creme)}
+.eco .eyebrow{color:var(--sauge-clair)}
+.eco .h2{color:var(--creme)}
+.eco .lead{color:#CDD8C2}
+.grille-eco{display:grid;gap:1.4rem;grid-template-columns:1fr}
+@media(min-width:820px){.grille-eco{grid-template-columns:repeat(3,1fr)}}
+.eco-carte{
+  background:rgba(246,243,234,.06);border:1px solid rgba(246,243,234,.16);
+  padding:1.9rem 1.6rem;border-radius:30px 24px 34px 26px/26px 34px 24px 32px;
+}
+.eco-carte .icone{width:64px;height:64px;display:flex;align-items:center;justify-content:center;
+  background:rgba(123,160,91,.22);border-radius:var(--blob-b);color:var(--sauge-clair);margin-bottom:1.1rem}
+.eco-carte .icone svg{width:38px;height:38px}
+.eco-carte h3{color:var(--creme);font-size:1.2rem;margin-bottom:.55rem}
+.eco-carte p{color:#CDD8C2;font-size:.96rem}
+
+/* ---------- Zone d'intervention ---------- */
+.zone{background:var(--creme-2)}
+.zone-flex{display:grid;gap:2.5rem;align-items:center;grid-template-columns:1fr}
+@media(min-width:900px){.zone-flex{grid-template-columns:1.05fr .95fr}}
+.communes{display:flex;flex-wrap:wrap;gap:.55rem;list-style:none}
+.communes li{
+  background:#FFFEF9;border:1px solid rgba(47,82,51,.16);color:var(--sapin);
+  font-weight:700;font-size:.92rem;padding:.42rem 1rem;border-radius:999px;
+}
+.communes li.chef{background:var(--sapin);color:var(--creme);border-color:var(--sapin)}
+.zone-note{margin-top:1.2rem;font-size:.95rem;color:#5b6754}
+.carte-zone{position:relative}
+.carte-zone svg{width:100%;height:auto}
+
+/* ---------- Avis ---------- */
+.avis{background:var(--creme)}
+.grille-avis{display:grid;gap:1.4rem;grid-template-columns:1fr}
+@media(min-width:900px){.grille-avis{grid-template-columns:repeat(3,1fr)}}
+.avis-carte{
+  background:#FFFEF9;border:1px solid rgba(47,82,51,.1);box-shadow:var(--ombre);
+  padding:1.8rem 1.6rem;border-radius:28px 34px 26px 30px/34px 26px 32px 26px;
+  display:flex;flex-direction:column;gap:.9rem;
+}
+.etoiles{display:flex;gap:.2rem;color:#C99A2E}
+.etoiles svg{width:19px;height:19px}
+.avis-carte blockquote{font-size:.99rem;color:#43503e;font-style:italic}
+.avis-carte figcaption{font-weight:800;color:var(--sapin);font-size:.94rem}
+.avis-carte figcaption span{display:block;font-weight:600;color:var(--terre);font-size:.82rem}
+.avis-note{margin-top:1.4rem;font-size:.85rem;color:#77816f;font-style:italic}
+
+/* ---------- Contact ---------- */
+.contact{background:var(--creme-2)}
+.contact-flex{display:grid;gap:1.6rem;grid-template-columns:1fr}
+@media(min-width:920px){.contact-flex{grid-template-columns:1.05fr .95fr}}
+.contact-carte{
+  background:var(--sapin);color:var(--creme);padding:2.3rem 2rem;
+  border-radius:34px 28px 38px 30px/30px 38px 28px 36px;box-shadow:0 20px 50px rgba(47,82,51,.3);
+}
+.contact-carte h3{color:var(--creme);font-size:1.5rem;margin-bottom:1.2rem}
+.contact-carte address{font-style:normal;display:grid;gap:.9rem;margin-bottom:1.6rem}
+.contact-carte address p{display:flex;gap:.7rem;align-items:flex-start}
+.contact-carte address svg{width:20px;height:20px;flex:none;margin-top:.2rem;color:var(--sauge-clair)}
+.contact-carte a{color:var(--creme);font-weight:700;text-decoration-color:var(--sauge)}
+.contact-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.etapes{display:grid;gap:1rem;align-content:center}
+.etape{display:flex;gap:1.1rem;background:#FFFEF9;border:1px solid rgba(47,82,51,.1);
+  padding:1.2rem 1.3rem;border-radius:22px 26px 20px 28px/26px 20px 28px 22px}
+.etape .num{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(123,160,91,.2);
+  color:var(--sapin);font-family:"Fraunces",serif;font-weight:700;font-size:1.25rem;
+  display:flex;align-items:center;justify-content:center}
+.etape h4{font-size:1.05rem;margin-bottom:.15rem}
+.etape p{font-size:.93rem;color:#4a5745}
+
+/* ---------- Footer ---------- */
+footer.site{background:var(--sapin-fonce);color:#CDD8C2;padding:3.5rem 0 2rem}
+.foot-grid{display:grid;gap:2.2rem;grid-template-columns:1fr}
+@media(min-width:820px){.foot-grid{grid-template-columns:1.2fr 1fr 1fr}}
+footer.site h4{color:var(--creme);font-size:1.05rem;margin-bottom:.8rem}
+footer.site .brand b{color:var(--creme)}
+footer.site .brand small{color:var(--sauge-clair)}
+footer.site p,footer.site li{font-size:.94rem}
+footer.site ul{list-style:none;display:grid;gap:.4rem}
+footer.site a{color:#E4EAD9;text-decoration-color:var(--sauge)}
+.fictif{
+  margin:2.6rem auto 1.1rem;max-width:640px;text-align:center;
+  background:var(--terre);color:#FBF6EE;font-weight:800;font-size:.98rem;
+  padding:.9rem 1.4rem;border-radius:18px 24px 16px 26px/24px 16px 26px 18px;
+  box-shadow:0 10px 26px rgba(0,0,0,.25);
+}
+.copyright{text-align:center;font-size:.85rem;color:#9DAD93;border-top:1px solid rgba(246,243,234,.14);padding-top:1.3rem;margin-top:1.2rem}
+
+/* ---------- Mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .reveal,.grille-services .carte{opacity:1 !important;transform:none !important}
+  .leaf{animation:none !important}
+  .vine .tige{stroke-dashoffset:0 !important}
+  .vine .vleaf{opacity:.95;transform:none}
+  .tl-fill{height:100% !important}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<!-- Liane dessinée au fil du scroll -->
+<svg class="vine" viewBox="0 0 46 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <path class="tige" pathLength="1" d="M23 0 C40 90 6 180 24 280 C42 372 8 460 22 560 C38 660 8 752 24 850 C36 912 12 958 23 1000" fill="none" stroke="#7BA05B" stroke-width="3" stroke-linecap="round"/>
+  <path class="vleaf" data-seuil="0.16" d="M26 148 C32 136 42 130 50 130 C48 141 38 148 26 148 Z" fill="#2F5233" transform="translate(-8,0)"/>
+  <path class="vleaf" data-seuil="0.38" d="M20 330 C14 318 4 312 -4 312 C-2 323 8 330 20 330 Z" fill="#7BA05B" transform="translate(12,0)"/>
+  <path class="vleaf" data-seuil="0.60" d="M26 520 C32 508 42 502 50 502 C48 513 38 520 26 520 Z" fill="#7BA05B" transform="translate(-8,0)"/>
+  <path class="vleaf" data-seuil="0.80" d="M20 710 C14 698 4 692 -4 692 C-2 703 8 710 20 710 Z" fill="#2F5233" transform="translate(12,0)"/>
+  <path class="vleaf" data-seuil="0.94" d="M26 880 C32 868 42 862 50 862 C48 873 38 880 26 880 Z" fill="#8B5E3C" transform="translate(-8,0)"/>
+</svg>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#haut" aria-label="Racine et Cime — retour en haut de page">
+      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <circle cx="32" cy="32" r="30" fill="#2F5233"/>
+        <path d="M32 12 C20 22 16 36 19 50 C33 54 47 48 52 30 C46 18 39 13 32 12 Z" fill="#7BA05B"/>
+        <path d="M25 46 C31 36 38 28 47 21" stroke="#F6F3EA" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <path d="M29 39 C33 39 35 41 35 44 M33 31 C37 30 40 32 40 35" stroke="#F6F3EA" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span><b>Racine &amp; Cime</b><small>Paysagistes — Simiane-Collongue</small></span>
+    </a>
+    <nav id="menu" class="menu" aria-label="Navigation principale">
+      <a href="#services">Services</a>
+      <a href="#avant-apres">Avant / Après</a>
+      <a href="#saisons">Les saisons</a>
+      <a href="#engagements">Engagements</a>
+      <a href="#zone">Secteur</a>
+      <a href="#avis">Avis</a>
+      <a class="menu-cta" href="#contact">Contact</a>
+    </nav>
+    <button id="burger" class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="contenu">
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="haut">
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+
+  <div class="leaves" aria-hidden="true">
+    <span class="leaf" style="--s:1.15;--d:13s;--delay:0s;--r:-12deg;--dx:1;--o:.75;left:8%;top:16%">
+      <svg viewBox="0 0 64 64"><path d="M32 4C15 16 9 35 14 57c21 6 39-4 45-27C53 15 43 7 32 4Z" fill="#7BA05B"/><path d="M22 51c8-14 18-26 29-36" stroke="#F6F3EA" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    </span>
+    <span class="leaf" style="--s:.7;--d:17s;--delay:-4s;--r:24deg;--dx:-1;--o:.6;left:78%;top:12%">
+      <svg viewBox="0 0 64 64"><path d="M32 4C15 16 9 35 14 57c21 6 39-4 45-27C53 15 43 7 32 4Z" fill="#2F5233"/><path d="M22 51c8-14 18-26 29-36" stroke="#F6F3EA" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    </span>
+    <span class="leaf" style="--s:.9;--d:15s;--delay:-8s;--r:60deg;--dx:1;--o:.5;left:88%;top:46%">
+      <svg viewBox="0 0 64 64"><path d="M32 4C15 16 9 35 14 57c21 6 39-4 45-27C53 15 43 7 32 4Z" fill="#A8C48A"/><path d="M22 51c8-14 18-26 29-36" stroke="#F6F3EA" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    </span>
+    <span class="leaf" style="--s:.55;--d:19s;--delay:-2s;--r:-40deg;--dx:-1;--o:.55;left:62%;top:70%">
+      <svg viewBox="0 0 64 64"><path d="M32 4C15 16 9 35 14 57c21 6 39-4 45-27C53 15 43 7 32 4Z" fill="#8B5E3C"/><path d="M22 51c8-14 18-26 29-36" stroke="#F6F3EA" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    </span>
+    <span class="leaf" style="--s:.8;--d:12s;--delay:-6s;--r:100deg;--dx:1;--o:.6;left:4%;top:64%">
+      <svg viewBox="0 0 64 64"><path d="M32 4C15 16 9 35 14 57c21 6 39-4 45-27C53 15 43 7 32 4Z" fill="#7BA05B"/><path d="M22 51c8-14 18-26 29-36" stroke="#F6F3EA" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    </span>
+    <span class="leaf" style="--s:.45;--d:21s;--delay:-11s;--r:150deg;--dx:-1;--o:.5;left:34%;top:8%">
+      <svg viewBox="0 0 64 64"><path d="M32 4C15 16 9 35 14 57c21 6 39-4 45-27C53 15 43 7 32 4Z" fill="#2F5233"/><path d="M22 51c8-14 18-26 29-36" stroke="#F6F3EA" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    </span>
+    <span class="leaf" style="--s:1;--d:16s;--delay:-9s;--r:-70deg;--dx:1;--o:.45;left:48%;top:82%">
+      <svg viewBox="0 0 64 64"><path d="M32 4C15 16 9 35 14 57c21 6 39-4 45-27C53 15 43 7 32 4Z" fill="#A8C48A"/><path d="M22 51c8-14 18-26 29-36" stroke="#F6F3EA" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    </span>
+  </div>
+
+  <div class="wrap">
+    <p class="hero-eyebrow"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8 6 6 10 7 15c5 1 9-1 11-7-2-4-4-6-6-6Zm-2 15c-2 2-3 3.5-3 5h2c0-1 .8-2.3 2.4-3.8Z"/></svg> Paysagistes à Simiane-Collongue</p>
+    <h1>Des jardins qui prennent <em>racine</em>,<br>des arbres qui prennent de la <em>hauteur</em>.</h1>
+    <p class="pitch">Racine &amp; Cime conçoit, plante et entretient des jardins méditerranéens durables, du pied de la Sainte-Victoire aux collines de l'Étoile. Sol vivant, plantes d'ici, eau comptée&nbsp;: un jardin beau douze mois sur douze.</p>
+    <div class="hero-actions">
+      <a class="btn btn-plein" href="tel:+33639987720"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 2Z"/></svg> 06 39 98 77 20</a>
+      <a class="btn btn-ligne" href="#services">Découvrir nos services</a>
+    </div>
+    <p class="hero-badges">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Zéro produit phytosanitaire</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Plantes locales &amp; sobres en eau</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Visite conseil gratuite</span>
+    </p>
+  </div>
+</section>
+
+<svg class="divider" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="background:linear-gradient(165deg,#EAEDDB,#EAEDDB)"><path d="M0 42 C220 72 430 8 720 34 C1010 60 1230 16 1440 38 L1440 70 L0 70 Z"/></svg>
+
+<!-- ===================== SERVICES ===================== -->
+<section class="services section-pad" id="services">
+  <div class="wrap">
+    <p class="eyebrow reveal">Nos savoir-faire</p>
+    <h2 class="h2 reveal">Quatre métiers, un seul jardin</h2>
+    <p class="lead reveal">De la première esquisse au dernier coup de sécateur, nous accompagnons votre extérieur toute l'année, avec des méthodes douces et des végétaux adaptés au climat provençal.</p>
+
+    <div class="grille-services" id="grille-services">
+      <article class="carte" style="--i:0">
+        <div class="icone" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 40h36"/>
+            <path d="M24 40V24"/>
+            <path d="M24 28c0-8-6-13-14-13 0 8 6 13 14 13Z"/>
+            <path d="M24 24c0-7 5-11 12-11 0 7-5 11-12 11Z"/>
+            <path d="M14 40c0-3 4-5 10-5s10 2 10 5"/>
+          </svg>
+        </div>
+        <h3>Création de jardins</h3>
+        <p>Du croquis à la première tonte&nbsp;: conception sur mesure, restanques et bordures, plantations méditerranéennes, engazonnement ou prairie sèche. Un jardin pensé pour votre terrain, votre exposition et votre temps libre.</p>
+      </article>
+
+      <article class="carte" style="--i:1">
+        <div class="icone" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="16" cy="36" r="4"/>
+            <circle cx="34" cy="37" r="3"/>
+            <path d="M10 32h26l-3-8H15Z"/>
+            <path d="M31 24l7-12h4"/>
+            <path d="M5 41v-5M9 41v-4M42 41v-4"/>
+          </svg>
+        </div>
+        <h3>Entretien annuel</h3>
+        <p>Contrat à l'année ou passages ponctuels&nbsp;: tonte différenciée, désherbage manuel, soin des massifs, remise en état après l'été. Votre jardin reste net et vivant, saison après saison, sans que vous y pensiez.</p>
+      </article>
+
+      <article class="carte" style="--i:2">
+        <div class="icone" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 42h36"/>
+            <circle cx="24" cy="11" r="6"/>
+            <path d="M24 42V17"/>
+            <path d="M24 27l9-7"/>
+            <path d="M24 33l-9-8"/>
+            <path d="M30 23l5 4M18 28l-4 5"/>
+          </svg>
+        </div>
+        <h3>Élagage &amp; taille douce</h3>
+        <p>Taille raisonnée qui respecte la silhouette et la santé de l'arbre&nbsp;: éclaircie, bois mort, remontée de couronne. Interventions cordées, sans casse, avec broyage des tailles réutilisé en paillage chez vous.</p>
+      </article>
+
+      <article class="carte" style="--i:3">
+        <div class="icone" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 6c6 8 9 13 9 18a9 9 0 1 1-18 0c0-5 3-10 9-18Z"/>
+            <path d="M6 42h36"/>
+            <path d="M14 42v-4M24 42v-4M34 42v-4"/>
+          </svg>
+        </div>
+        <h3>Arrosage intégré</h3>
+        <p>Goutte-à-goutte, programmateurs et paillage combinés pour diviser la consommation d'eau par deux. Une installation discrète, réglée pour le mistral et les étés provençaux, révisée à chaque printemps.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AVANT / APRÈS ===================== -->
+<section class="compare-sec section-pad" id="avant-apres">
+  <div class="wrap">
+    <p class="eyebrow reveal">La preuve par l'image</p>
+    <h2 class="h2 reveal">Avant / après&nbsp;: faites glisser</h2>
+    <p class="lead reveal">Un terrain sec et délaissé à Simiane, réimaginé en jardin méditerranéen&nbsp;: massif d'aromatiques, chemin en calade, arbre d'ombrage et prairie sobre en eau. Déplacez la poignée pour comparer.</p>
+
+    <div class="compare reveal" id="compare" style="--pos:50%">
+      <div class="scene scene-avant" aria-hidden="true">
+        <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="cielAvant" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#D9D6C6"/><stop offset="1" stop-color="#E9E4D2"/>
+            </linearGradient>
+            <linearGradient id="solAvant" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#CBBD92"/><stop offset="1" stop-color="#B5A374"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="310" fill="url(#cielAvant)"/>
+          <rect y="290" width="800" height="210" fill="url(#solAvant)"/>
+          <path d="M0 300 Q220 268 430 296 T800 292 V330 H0 Z" fill="#BFAF83"/>
+          <ellipse cx="180" cy="380" rx="95" ry="26" fill="#A28E5F" opacity=".7"/>
+          <ellipse cx="520" cy="430" rx="120" ry="30" fill="#A28E5F" opacity=".6"/>
+          <ellipse cx="680" cy="360" rx="70" ry="20" fill="#AD9868" opacity=".7"/>
+          <!-- clôture fatiguée -->
+          <g stroke="#8F8574" stroke-width="7" stroke-linecap="round">
+            <path d="M60 250v54"/><path d="M130 248v58"/><path d="M200 252v52"/><path d="M270 249v56"/>
+          </g>
+          <path d="M40 262h250M40 288h250" stroke="#9C9280" stroke-width="5"/>
+          <!-- arbre sec -->
+          <g stroke="#7D6A50" stroke-linecap="round" fill="none">
+            <path d="M600 372c-6-52-4-92 4-128" stroke-width="13"/>
+            <path d="M604 260c-14-14-22-30-24-46M604 268c14-10 22-24 26-42M602 300c-16-6-26-16-32-30" stroke-width="7"/>
+            <path d="M580 214c-6-8-8-16-8-24M630 230c6-8 8-18 8-26" stroke-width="4"/>
+          </g>
+          <!-- herbes sèches -->
+          <g stroke="#9A8A5C" stroke-width="3" stroke-linecap="round" fill="none">
+            <path d="M340 392c0-10-4-16-8-20M348 392c0-12 2-18 8-24M356 392c0-8-2-14-2-20"/>
+            <path d="M470 340c0-9-3-14-7-18M478 340c0-11 2-16 7-21"/>
+            <path d="M120 452c0-10-4-15-8-19M130 452c0-12 3-18 8-23M140 452c0-8-1-13-1-18"/>
+            <path d="M700 428c0-10-4-16-8-20M710 428c0-12 3-18 8-23"/>
+          </g>
+          <!-- vieux seau -->
+          <path d="M420 452l6-26h30l6 26Z" fill="#8F8574"/>
+          <ellipse cx="441" cy="426" rx="15" ry="4" fill="#7A7264"/>
+        </svg>
+        <span class="tag">Avant</span>
+      </div>
+
+      <div class="scene scene-apres" aria-hidden="true">
+        <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="cielApres" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#DCE8D0"/><stop offset="1" stop-color="#F3EFDF"/>
+            </linearGradient>
+            <linearGradient id="solApres" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#8FB46A"/><stop offset="1" stop-color="#69904C"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="310" fill="url(#cielApres)"/>
+          <circle cx="120" cy="80" r="36" fill="#F6EFC9" opacity=".9"/>
+          <rect y="290" width="800" height="210" fill="url(#solApres)"/>
+          <path d="M0 300 Q210 252 430 292 T800 286 V340 H0 Z" fill="#7BA05B" opacity=".75"/>
+          <!-- chemin en calade -->
+          <path d="M330 500 C365 425 295 380 385 335 C440 308 480 316 545 296" stroke="#D9C3A4" stroke-width="52" fill="none" stroke-linecap="round"/>
+          <path d="M330 500 C365 425 295 380 385 335 C440 308 480 316 545 296" stroke="#8B5E3C" stroke-width="44" fill="none" stroke-linecap="round" opacity=".45"/>
+          <!-- grand arbre d'ombrage -->
+          <path d="M612 372c-6-48-4-84 6-118" stroke="#6D4A2F" stroke-width="15" fill="none" stroke-linecap="round"/>
+          <path d="M618 282c-12-8-18-18-20-30M616 300c12-6 20-16 24-28" stroke="#6D4A2F" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <circle cx="618" cy="200" r="70" fill="#2F5233"/>
+          <circle cx="562" cy="232" r="46" fill="#3E6B44"/>
+          <circle cx="672" cy="234" r="44" fill="#4F7E4B"/>
+          <circle cx="616" cy="152" r="38" fill="#5B8A50"/>
+          <!-- haie / arbustes -->
+          <ellipse cx="90" cy="322" rx="62" ry="36" fill="#3E6B44"/>
+          <ellipse cx="172" cy="336" rx="48" ry="28" fill="#557F47"/>
+          <ellipse cx="748" cy="338" rx="54" ry="30" fill="#3E6B44"/>
+          <!-- massif d'aromatiques -->
+          <path d="M40 470 C70 420 180 408 250 428 C300 442 300 480 260 496 C180 512 60 508 40 470 Z" fill="#7A5233"/>
+          <g>
+            <circle cx="105" cy="446" r="14" fill="#8FA7C9"/>
+            <circle cx="140" cy="436" r="12" fill="#9DB7D6"/>
+            <circle cx="175" cy="448" r="14" fill="#8FA7C9"/>
+            <circle cx="212" cy="440" r="11" fill="#AFC4DD"/>
+            <circle cx="122" cy="466" r="10" fill="#E7C568"/>
+            <circle cx="196" cy="466" r="10" fill="#E7C568"/>
+            <circle cx="158" cy="470" r="9" fill="#D89A55"/>
+          </g>
+          <g stroke="#3E6B44" stroke-width="3" stroke-linecap="round">
+            <path d="M105 460v-26M140 450v-24M175 462v-26M212 452v-22"/>
+          </g>
+          <!-- oiseaux -->
+          <path d="M250 96c8-8 16-8 22 0M282 82c7-7 14-7 20 0" stroke="#5B6754" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span class="tag">Après</span>
+      </div>
+
+      <div class="poignee" id="poignee" role="slider" tabindex="0"
+           aria-label="Comparateur avant après : pourcentage du nouveau jardin affiché"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 %"
+           aria-orientation="horizontal">
+        <span class="barre" aria-hidden="true"></span>
+        <span class="grip" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 6 3 12l6 6"/><path d="m15 6 6 6-6 6"/>
+          </svg>
+        </span>
+      </div>
+    </div>
+    <p class="compare-aide reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      Glissez la poignée au doigt ou à la souris, ou utilisez les flèches du clavier (la poignée est focusable).
+    </p>
+  </div>
+</section>
+
+<svg class="divider vers-creme" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="background:var(--creme-2)"><path d="M0 38 C240 10 460 66 740 40 C1030 12 1240 58 1440 30 L1440 70 L0 70 Z"/></svg>
+
+<!-- ===================== SAISONS ===================== -->
+<section class="saisons section-pad" id="saisons">
+  <div class="wrap">
+    <p class="eyebrow reveal">Une année à vos côtés</p>
+    <h2 class="h2 reveal">Le jardin au fil des quatre saisons</h2>
+    <p class="lead reveal">Un jardin méditerranéen ne se gère pas au hasard&nbsp;: chaque saison a ses gestes. Voici à quoi ressemble une année d'accompagnement Racine &amp; Cime.</p>
+
+    <div class="timeline" id="timeline">
+      <div class="tl-track" aria-hidden="true"><div class="tl-fill" id="tl-fill"></div></div>
+
+      <article class="saison reveal">
+        <span class="pastille" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/>
+            <circle cx="12" cy="5" r="2.4"/><circle cx="12" cy="19" r="2.4"/><circle cx="5" cy="12" r="2.4"/><circle cx="19" cy="12" r="2.4"/>
+          </svg>
+        </span>
+        <h3><small>Mars — Mai</small>Printemps&nbsp;: le réveil</h3>
+        <p>Préparation des massifs, plantations de printemps, première tonte haute et pose du paillage avant les grosses chaleurs. On règle aussi l'arrosage goutte-à-goutte pendant que la terre est encore souple.</p>
+      </article>
+
+      <article class="saison reveal">
+        <span class="pastille" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/>
+          </svg>
+        </span>
+        <h3><small>Juin — Août</small>Été&nbsp;: le jardin en veille</h3>
+        <p>Arrosages raisonnés à l'aube, tontes espacées et hautes pour garder un sol frais, taille légère des haies et surveillance des sujets fragiles. Le paillage posé au printemps fait le reste.</p>
+      </article>
+
+      <article class="saison reveal">
+        <span class="pastille" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3C7 7 5 12 6.5 18 13 19.5 18 17 19.5 10 17 5 14.5 3.5 12 3Z"/>
+            <path d="M8.5 16.5C11 12.5 14 9.5 17.5 6.5"/>
+          </svg>
+        </span>
+        <h3><small>Septembre — Novembre</small>Automne&nbsp;: la grande saison des plantations</h3>
+        <p>Le meilleur moment pour planter arbres, arbustes et vivaces&nbsp;: la terre est chaude, les pluies reviennent. Les feuilles mortes sont broyées et rendues au sol, les pelouses fatiguées sont regarnies.</p>
+      </article>
+
+      <article class="saison reveal">
+        <span class="pastille" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M12 2v20M4 6l16 12M20 6 4 18M12 5l-2-2M12 5l2-2M12 19l-2 2M12 19l2 2"/>
+          </svg>
+        </span>
+        <h3><small>Décembre — Février</small>Hiver&nbsp;: structurer et préparer</h3>
+        <p>Taille douce des fruitiers et des oliviers, élagage des grands sujets, curage des noues et entretien des calades. Et autour d'un café, on dessine ensemble le jardin de l'année suivante.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<svg class="divider vers-sapin" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="background:var(--creme)"><path d="M0 44 C230 70 470 12 730 36 C1010 62 1240 14 1440 40 L1440 70 L0 70 Z"/></svg>
+
+<!-- ===================== ENGAGEMENTS ===================== -->
+<section class="eco section-pad" id="engagements">
+  <div class="wrap">
+    <p class="eyebrow reveal">Nos engagements</p>
+    <h2 class="h2 reveal">Jardiner sans abîmer</h2>
+    <p class="lead reveal">Un beau jardin ne devrait rien coûter au vivant. Trois principes guident chacun de nos chantiers, de la conception au dernier passage d'entretien.</p>
+
+    <div class="grille-eco">
+      <article class="eco-carte reveal">
+        <div class="icone" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 40h36M10 34h28M15 28h18"/>
+            <path d="M24 28V16"/>
+            <path d="M24 20c0-6-4-9-10-9 0 6 4 9 10 9Z"/>
+            <path d="M24 17c0-5 3-8 9-8 0 5-3 8-9 8Z"/>
+          </svg>
+        </div>
+        <h3>Paillage systématique</h3>
+        <p>Chaque massif est paillé — BRF, chanvre ou tailles broyées sur place. Résultat&nbsp;: moins d'eau, moins de désherbage, et un sol vivant qui se nourrit tout seul.</p>
+      </article>
+
+      <article class="eco-carte reveal">
+        <div class="icone" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 5l15 5v11c0 10-6.5 16.5-15 21-8.5-4.5-15-11-15-21V10Z"/>
+            <path d="M24 30c-3.5 0-6-2.4-6-6 0-4.5 3-7.5 9-8.5-.5 6-2.5 9.5-8 10"/>
+          </svg>
+        </div>
+        <h3>Zéro phyto, depuis toujours</h3>
+        <p>Aucun produit phytosanitaire depuis la création de l'entreprise&nbsp;: désherbage manuel et thermique, purins végétaux, auxiliaires et nichoirs pour les mésanges.</p>
+      </article>
+
+      <article class="eco-carte reveal">
+        <div class="icone" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 43S10 30 10 19a14 14 0 0 1 28 0c0 11-14 24-14 24Z"/>
+            <path d="M24 25c0-5-3-8-8-8 0 5 3 8 8 8Zm0-3c0-4 2.5-6.5 7-6.5 0 4.5-2.5 6.5-7 6.5Z"/>
+          </svg>
+        </div>
+        <h3>Plantes d'ici</h3>
+        <p>Nous plantons ce qui pousse naturellement chez nous&nbsp;: cistes, romarins, arbousiers, chênes verts, euphorbes. Des végétaux sobres, faits pour le calcaire et le mistral.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<svg class="divider" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="background:var(--sapin-fonce)"><path d="M0 40 C250 68 480 10 740 36 C1020 62 1250 18 1440 42 L1440 70 L0 70 Z"/></svg>
+
+<!-- ===================== ZONE ===================== -->
+<section class="zone section-pad" id="zone">
+  <div class="wrap zone-flex">
+    <div>
+      <p class="eyebrow reveal">Zone d'intervention</p>
+      <h2 class="h2 reveal">Entre Aix-en-Provence et Marseille</h2>
+      <p class="lead reveal">Basés à Simiane-Collongue, au pied de la chaîne de l'Étoile, nous intervenons dans un rayon d'environ 25&nbsp;km — assez près pour venir vite, assez souvent pour connaître chaque jardin par cœur.</p>
+      <ul class="communes reveal">
+        <li class="chef">Simiane-Collongue</li>
+        <li>Gardanne</li>
+        <li>Bouc-Bel-Air</li>
+        <li>Cabriès — Calas</li>
+        <li>Mimet</li>
+        <li>Meyreuil</li>
+        <li>Fuveau</li>
+        <li>Aix-en-Provence</li>
+        <li>Les Milles</li>
+        <li>Éguilles</li>
+        <li>Venelles</li>
+        <li>Septèmes-les-Vallons</li>
+        <li>Plan-de-Cuques</li>
+        <li>Allauch</li>
+        <li>Marseille (13ᵉ &amp; 14ᵉ)</li>
+      </ul>
+      <p class="zone-note reveal">Votre commune n'est pas dans la liste&nbsp;? Appelez-nous, on regarde ensemble si le trajet reste raisonnable.</p>
+    </div>
+    <div class="carte-zone reveal" aria-hidden="true">
+      <svg viewBox="0 0 420 380">
+        <path d="M62 40 C150 8 300 18 360 72 C412 120 400 210 366 268 C326 336 218 372 138 344 C58 316 16 240 26 158 C32 104 30 52 62 40 Z" fill="#EDE9D8" stroke="#7BA05B" stroke-width="3"/>
+        <path d="M96 96 C160 130 210 180 260 250" stroke="#C8A887" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="2 10"/>
+        <path d="M310 90 C270 160 240 220 205 300" stroke="#C8A887" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="2 10"/>
+        <!-- collines -->
+        <path d="M60 210 q28-30 56 0M120 236 q24-26 48 0M300 150 q26-28 52 0" stroke="#A8C48A" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <!-- villes -->
+        <g font-family="Nunito Sans,sans-serif" font-size="15" font-weight="700" fill="#44523F">
+          <circle cx="96" cy="86" r="7" fill="#8B5E3C"/><text x="112" y="92">Aix-en-Provence</text>
+          <circle cx="298" cy="96" r="6" fill="#8B5E3C"/><text x="188" y="76">Fuveau</text>
+          <circle cx="150" cy="180" r="6" fill="#8B5E3C"/><text x="164" y="172">Gardanne</text>
+          <circle cx="252" cy="252" r="6" fill="#8B5E3C"/><text x="266" y="258">Mimet</text>
+          <circle cx="120" cy="300" r="7" fill="#8B5E3C"/><text x="136" y="308">Marseille</text>
+        </g>
+        <!-- Simiane : repère principal -->
+        <g>
+          <circle cx="196" cy="216" r="30" fill="rgba(123,160,91,.25)"/>
+          <path d="M196 236s-16-13-16-25a16 16 0 0 1 32 0c0 12-16 25-16 25Z" fill="#2F5233"/>
+          <circle cx="196" cy="210" r="6" fill="#F6F3EA"/>
+          <text x="150" y="266" font-family="Fraunces,serif" font-size="17" font-weight="600" fill="#2F5233">Simiane-Collongue</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<svg class="divider vers-creme" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="background:var(--creme-2)"><path d="M0 36 C210 66 450 12 720 38 C1000 64 1250 14 1440 40 L1440 70 L0 70 Z"/></svg>
+
+<!-- ===================== AVIS ===================== -->
+<section class="avis section-pad" id="avis">
+  <div class="wrap">
+    <p class="eyebrow reveal">Ils nous font confiance</p>
+    <h2 class="h2 reveal">Paroles de jardins</h2>
+
+    <div class="grille-avis">
+      <figure class="avis-carte reveal">
+        <p class="etoiles" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .9-5.2 4.9 1.4 7L12 18l-6.2 3.4 1.4-7L2 9.5l7-.9Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .9-5.2 4.9 1.4 7L12 18l-6.2 3.4 1.4-7L2 9.5l7-.9Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .9-5.2 4.9 1.4 7L12 18l-6.2 3.4 1.4-7L2 9.5l7-.9Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .9-5.2 4.9 1.4 7L12 18l-6.2 3.4 1.4-7L2 9.5l7-.9Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .9-5.2 4.9 1.4 7L12 18l-6.2 3.4 1.4-7L2 9.5l7-.9Z"/></svg>
+        </p>
+        <span class="sr-only">Note : 5 sur 5</span>
+        <blockquote>«&nbsp;Notre restanque abandonnée est redevenue un vrai jardin sec&nbsp;: oliviers retaillés, massif de lavandes et de cistes, calade refaite. L'équipe a même broyé nos tailles pour pailler les massifs.&nbsp;»</blockquote>
+        <figcaption>Camille R.<span>Création de jardin — Simiane-Collongue</span></figcaption>
+      </figure>
+
+      <figure class="avis-carte reveal">
+        <p class="etoiles" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .9-5.2 4.9 1.4 7L12 18l-6.2 3.4 1.4-7L2 9.5l7-.9Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .9-5.2 4.9 1.4 7L12 18l-6.2 3.4 1.4-7L2 9.5l7-.9Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .9-5.2 4.9 1.4 7L12 18l-6.2 3.4 1.4-7L2 9.5l7-.9Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .9-5.2 4.9 1.4 7L12 18l-6.2 3.4 1.4-7L2 9.5l7-.9Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .9-5.2 4.9 1.4 7L12 18l-6.2 3.4 1.4-7L2 9.5l7-.9Z"/></svg>
+        </p>
+        <span class="sr-only">Note : 5 sur 5</span>
+        <blockquote>«&nbsp;Arrosage goutte-à-goutte posé en deux jours et pelouse remplacée par une prairie sèche&nbsp;: la facture d'eau a fondu, et le jardin n'a jamais été aussi beau un mois d'août.&nbsp;»</blockquote>
+        <figcaption>Thomas &amp; Inès L.<span>Arrosage intégré — Gardanne</span></figcaption>
+      </figure>
+
+      <figure class="avis-carte reveal">
+        <p class="etoiles" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .9-5.2 4.9 1.4 7L12 18l-6.2 3.4 1.4-7L2 9.5l7-.9Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .9-5.2 4.9 1.4 7L12 18l-6.2 3.4 1.4-7L2 9.5l7-.9Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .9-5.2 4.9 1.4 7L12 18l-6.2 3.4 1.4-7L2 9.5l7-.9Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .9-5.2 4.9 1.4 7L12 18l-6.2 3.4 1.4-7L2 9.5l7-.9Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .9-5.2 4.9 1.4 7L12 18l-6.2 3.4 1.4-7L2 9.5l7-.9Z"/></svg>
+        </p>
+        <span class="sr-only">Note : 5 sur 5</span>
+        <blockquote>«&nbsp;Contrat d'entretien depuis deux ans&nbsp;: ponctuels, soigneux, et de vrais conseils à chaque passage. Le vieux figuier repart de plus belle depuis leur taille douce de l'hiver dernier.&nbsp;»</blockquote>
+        <figcaption>Marie-Hélène D.<span>Entretien annuel — Bouc-Bel-Air</span></figcaption>
+      </figure>
+    </div>
+    <p class="avis-note reveal">Avis fictifs, rédigés pour la démonstration — comme tout le reste de ce site.</p>
+  </div>
+</section>
+
+<svg class="divider" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="background:var(--creme)"><path d="M0 42 C230 70 470 10 730 36 C1010 62 1240 16 1440 42 L1440 70 L0 70 Z"/></svg>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="contact section-pad" id="contact">
+  <div class="wrap">
+    <p class="eyebrow reveal">Parlons de votre jardin</p>
+    <h2 class="h2 reveal">Une visite conseil, un devis clair</h2>
+    <p class="lead reveal">Pas de formulaire ici&nbsp;: un coup de fil ou un e-mail suffit. On passe voir le terrain, on écoute, et vous recevez un devis détaillé sous huit jours.</p>
+
+    <div class="contact-flex">
+      <div class="contact-carte reveal">
+        <h3>Nous joindre</h3>
+        <address>
+          <p>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>240 chemin des Restanques<br>13109 Simiane-Collongue</span>
+          </p>
+          <p>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 2Z"/></svg>
+            <a href="tel:+33639987720">06 39 98 77 20</a>
+          </p>
+          <p>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            <a href="mailto:contact@racine-et-cime.fr">contact@racine-et-cime.fr</a>
+          </p>
+          <p>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <span>Lun.&nbsp;— ven.&nbsp;: 8h&nbsp;— 18h<br>Samedi&nbsp;: 9h&nbsp;— 12h (sur rendez-vous)</span>
+          </p>
+        </address>
+        <div class="contact-actions">
+          <a class="btn btn-creme" href="tel:+33639987720">Appeler maintenant</a>
+          <a class="btn btn-creme" href="mailto:contact@racine-et-cime.fr?subject=Projet%20de%20jardin">Écrire un e-mail</a>
+        </div>
+      </div>
+
+      <div class="etapes">
+        <div class="etape reveal">
+          <span class="num" aria-hidden="true">1</span>
+          <div><h4>La visite conseil, offerte</h4><p>On marche le terrain ensemble, on parle exposition, sol, envies et budget. Sans engagement.</p></div>
+        </div>
+        <div class="etape reveal">
+          <span class="num" aria-hidden="true">2</span>
+          <div><h4>Le devis, sous 8 jours</h4><p>Un document clair, poste par poste, avec le calendrier de plantation adapté à la saison.</p></div>
+        </div>
+        <div class="etape reveal">
+          <span class="num" aria-hidden="true">3</span>
+          <div><h4>Le chantier, propre</h4><p>Tailles broyées sur place, terrain nettoyé chaque soir, et un suivi de reprise des végétaux la première année.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#haut" aria-label="Racine et Cime — retour en haut de page">
+          <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <circle cx="32" cy="32" r="30" fill="#7BA05B"/>
+            <path d="M32 12 C20 22 16 36 19 50 C33 54 47 48 52 30 C46 18 39 13 32 12 Z" fill="#22402A"/>
+            <path d="M25 46 C31 36 38 28 47 21" stroke="#F6F3EA" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          </svg>
+          <span><b>Racine &amp; Cime</b><small>Paysagistes — Simiane-Collongue</small></span>
+        </a>
+        <p style="margin-top:1rem;max-width:30rem">Création, entretien, élagage doux et arrosage intégré. Des jardins méditerranéens durables, entre Sainte-Victoire et chaîne de l'Étoile.</p>
+      </div>
+      <div>
+        <h4>Coordonnées</h4>
+        <ul>
+          <li>240 chemin des Restanques</li>
+          <li>13109 Simiane-Collongue</li>
+          <li><a href="tel:+33639987720">06 39 98 77 20</a></li>
+          <li><a href="mailto:contact@racine-et-cime.fr">contact@racine-et-cime.fr</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Horaires &amp; infos</h4>
+        <ul>
+          <li>Lundi — vendredi&nbsp;: 8h — 18h</li>
+          <li>Samedi&nbsp;: 9h — 12h (sur RDV)</li>
+          <li>Devis gratuit sous 8 jours</li>
+          <li>SIRET fictif&nbsp;: 000&nbsp;000&nbsp;000&nbsp;00000</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fictif">Site fictif — démonstration créative. Entreprise, coordonnées et avis inventés.</p>
+    <p class="copyright">© <span id="annee">2026</span> Racine &amp; Cime — site de démonstration, tous droits réservés. Aucune collecte de données, aucun cookie, aucun suivi.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Menu burger ---------- */
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('menu');
+  if (burger && menu) {
+    burger.addEventListener('click', function(){
+      var ouvert = document.body.classList.toggle('menu-open');
+      burger.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+      burger.setAttribute('aria-label', ouvert ? 'Fermer le menu' : 'Ouvrir le menu');
+    });
+    menu.querySelectorAll('a').forEach(function(lien){
+      lien.addEventListener('click', function(){
+        document.body.classList.remove('menu-open');
+        burger.setAttribute('aria-expanded', 'false');
+        burger.setAttribute('aria-label', 'Ouvrir le menu');
+      });
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && document.body.classList.contains('menu-open')) {
+        document.body.classList.remove('menu-open');
+        burger.setAttribute('aria-expanded', 'false');
+        burger.focus();
+      }
+    });
+  }
+
+  /* ---------- Reveals au scroll ---------- */
+  var cibles = document.querySelectorAll('.reveal, #grille-services');
+  if (reduit || !('IntersectionObserver' in window)) {
+    cibles.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entrees){
+      entrees.forEach(function(entree){
+        if (entree.isIntersecting) {
+          entree.target.classList.add('in');
+          io.unobserve(entree.target);
+        }
+      });
+    }, { threshold: 0.16, rootMargin: '0px 0px -40px 0px' });
+    cibles.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---------- Liane liée au scroll + remplissage timeline ---------- */
+  var tige = document.querySelector('.vine .tige');
+  var feuillesLiane = document.querySelectorAll('.vine .vleaf');
+  var timeline = document.getElementById('timeline');
+  var tlFill = document.getElementById('tl-fill');
+  var enAttente = false;
+
+  function majScroll(){
+    enAttente = false;
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var progression = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 1;
+
+    if (tige) { tige.style.strokeDashoffset = String(1 - progression); }
+    feuillesLiane.forEach(function(f){
+      f.classList.toggle('on', progression >= parseFloat(f.getAttribute('data-seuil') || '1'));
+    });
+
+    if (timeline && tlFill) {
+      var r = timeline.getBoundingClientRect();
+      if (r.height > 0) {
+        var parcouru = Math.min(r.height, Math.max(0, window.innerHeight * 0.66 - r.top));
+        tlFill.style.height = (parcouru / r.height * 100).toFixed(1) + '%';
+      }
+    }
+  }
+
+  if (reduit) {
+    if (tige) { tige.style.strokeDashoffset = '0'; }
+    feuillesLiane.forEach(function(f){ f.classList.add('on'); });
+    if (tlFill) { tlFill.style.height = '100%'; }
+  } else {
+    window.addEventListener('scroll', function(){
+      if (!enAttente) {
+        enAttente = true;
+        window.requestAnimationFrame(majScroll);
+      }
+    }, { passive: true });
+    window.addEventListener('resize', majScroll);
+    majScroll();
+  }
+
+  /* ---------- Comparateur avant / après ---------- */
+  var compare = document.getElementById('compare');
+  var poignee = document.getElementById('poignee');
+  if (compare && poignee) {
+    var pos = 50;
+    var glisse = false;
+
+    var appliquer = function(p){
+      pos = Math.min(100, Math.max(0, p));
+      compare.style.setProperty('--pos', pos + '%');
+      var arrondi = Math.round(pos);
+      poignee.setAttribute('aria-valuenow', String(arrondi));
+      poignee.setAttribute('aria-valuetext', arrondi + ' % du nouveau jardin affiché');
+    };
+
+    var depuisPointeur = function(e){
+      var r = compare.getBoundingClientRect();
+      appliquer((e.clientX - r.left) / r.width * 100);
+    };
+
+    compare.addEventListener('pointerdown', function(e){
+      glisse = true;
+      try { compare.setPointerCapture(e.pointerId); } catch (err) {}
+      depuisPointeur(e);
+    });
+    compare.addEventListener('pointermove', function(e){
+      if (glisse) { depuisPointeur(e); }
+    });
+    var lacher = function(){ glisse = false; };
+    compare.addEventListener('pointerup', lacher);
+    compare.addEventListener('pointercancel', lacher);
+
+    poignee.addEventListener('keydown', function(e){
+      var pas = e.shiftKey ? 10 : 2;
+      switch (e.key) {
+        case 'ArrowLeft':
+        case 'ArrowDown': appliquer(pos - pas); break;
+        case 'ArrowRight':
+        case 'ArrowUp': appliquer(pos + pas); break;
+        case 'PageDown': appliquer(pos - 10); break;
+        case 'PageUp': appliquer(pos + 10); break;
+        case 'Home': appliquer(0); break;
+        case 'End': appliquer(100); break;
+        default: return;
+      }
+      e.preventDefault();
+    });
+
+    appliquer(50);
+  }
+
+  /* ---------- Année du copyright ---------- */
+  var annee = document.getElementById('annee');
+  if (annee) { annee.textContent = String(new Date().getFullYear()); }
+})();
+</script>
+</body>
+</html>
